@@ -3,21 +3,36 @@
   "coverLine": "A sealed investigation for two.",
   "intro": "One phone, one case, both of you. You’ll open it with a drink at Fat Head’s in Middleburg Heights, then follow it to a few nearby places. Most stops are short walks from the car.",
   "facts": [
-    {"label": "Start", "value": "Fat Head’s Brewery, Middleburg Heights — around 3 p.m."},
-    {"label": "Length", "value": "About 2½–3 hours, plus any breaks you take"},
-    {"label": "Walking", "value": "Short. Most walks from the car and back are a quarter mile or less. The longest, downtown, is about a third of a mile."},
-    {"label": "Driving", "value": "A few short drives, all close to Berea"},
-    {"label": "Cost", "value": "Nothing beyond your own drinks. Parking is free."}
+    {
+      "label": "Start",
+      "value": "Fat Head’s Brewery, Middleburg Heights — around 3 p.m."
+    },
+    {
+      "label": "Length",
+      "value": "Allow 2½–3 hours, including travel. Take breaks whenever you like."
+    },
+    {
+      "label": "Walking",
+      "value": "Most walks are under a quarter mile round trip. Allow about a third of a mile for the longest, more if you park farther away. Every outdoor clue has a backup."
+    },
+    {
+      "label": "Driving",
+      "value": "A few short drives, all close to Berea"
+    },
+    {
+      "label": "Cost",
+      "value": "Nothing beyond your own drinks. Parking is free."
+    }
   ],
   "bring": [
     "The phone this game is installed on, fully charged",
     "Your car",
-    "Warm layers and shoes for short outdoor walks",
+    "Comfortable shoes and layers for the weather",
     "Nothing to write with. The game keeps track of everything."
   ],
-  "daylight": "Some steps are outdoors and are easiest in daylight. In January or early February, start no later than 3 p.m. If light, ice or a closure gets in the way, every clue has a “Can’t access this clue” option, so you can always finish.",
+  "daylight": "You can use the offline reference if access, weather or poor light gets in the way. It gives you the material you need, with the solution still hidden.",
   "rules": [
-    "Hints never cost anything, and nothing is timed. Pause whenever you like; progress saves on its own.",
+    "Take your time. Hints are free. Progress and unfinished answers save here on this phone.",
     "Never use the game while driving. Each chapter tells you where to go before you leave.",
     "The people and the crime are fiction. The places and their history are real. No business or park is part of the game, so you’ll never need to ask staff for anything."
   ],

@@ -1,11 +1,11 @@
 {
   "adventureId": "berea-case-01",
-  "contentVersion": "2.4.0",
+  "contentVersion": "3.0.0",
   "schemaVersion": 1,
   "stateCompatibility": 1,
   "inventoryScope": "complete_application",
   "applicationImplemented": true,
-  "applicationVersion": "2.0.0",
+  "applicationVersion": "3.0.0",
   "bootstrap": {
     "path": "content/offline-resources.json",
     "selfHashExcluded": true,
@@ -108,8 +108,8 @@
     },
     {
       "path": "content/adventure.json",
-      "sha256": "bda3a1edc39b70a1a4dc22fdc57247d1dd74705cb1a3a155e07f57bb5c932e0f",
-      "byteLength": 47510,
+      "sha256": "07f3c7200c39c4b25e7a3a2e5b1cdacf6551b02f59eae1c21294bdfc9196d389",
+      "byteLength": 48771,
       "required": true
     },
     {
@@ -120,8 +120,8 @@
     },
     {
       "path": "content/preparation.json",
-      "sha256": "a73aa25053479d1fc31357f3ceddbcabe921342cea6f069b36d637b8cb5624ad",
-      "byteLength": 2170,
+      "sha256": "20df91d2c54c050401efb42259a7c5e850e4c41aceef68d59651331e5cd3a576",
+      "byteLength": 2227,
       "required": true
     },
     {
@@ -138,14 +138,14 @@
     },
     {
       "path": "scripts/app.js",
-      "sha256": "63fc6419a50268f58d6f8ae77bef5733482cdb75f13aac9712299b71727581ed",
-      "byteLength": 38693,
+      "sha256": "4fa9ffba667ea283f7100516077030cec42d5ca52491d60d63dd8fdd3653580c",
+      "byteLength": 44040,
       "required": true
     },
     {
       "path": "scripts/engine.js",
-      "sha256": "86df73dba1ba5bb3181bd508a44f64260b3a019d341a32b1034f87612689bf5d",
-      "byteLength": 6484,
+      "sha256": "b8f8260d22d1898b9c457952750174da2283e33ec6c03241708500ff1ef7a6e0",
+      "byteLength": 6610,
       "required": true
     },
     {
@@ -168,8 +168,8 @@
     },
     {
       "path": "styles/app.css",
-      "sha256": "8e578aec70d062c2629e8cdc1df4edf8298f12d2b23a150bd78da328ca572769",
-      "byteLength": 26280,
+      "sha256": "f7ee62bb337b42772ffc8760e128591bcb2d45bff07630d425f0726a948f2f89",
+      "byteLength": 28614,
       "required": true
     }
   ]

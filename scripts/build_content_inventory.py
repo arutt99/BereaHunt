@@ -37,7 +37,7 @@ def inventory_outputs():
     # checked by service-worker.js; keep them stable so installed phones can update.
     manifest = dict(adventureId='berea-case-01', contentVersion=case['contentVersion'],
                     schemaVersion=1, stateCompatibility=1,
-                    inventoryScope='complete_application', applicationImplemented=True, applicationVersion='2.0.0',
+                    inventoryScope='complete_application', applicationImplemented=True, applicationVersion='3.0.0',
                     bootstrap=dict(path=MANIFEST, selfHashExcluded=True,
                                    reason='A manifest cannot contain its own hash. Fetch this versioned bootstrap first; verify every listed resource before declaring the package complete.'),
                     externalResourcesRequired=False,

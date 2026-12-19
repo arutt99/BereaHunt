@@ -11,7 +11,7 @@ export const normalizeKeyword = value => String(value).normalize('NFKC').toLower
 
 export function normalizeFor(kind, value) {
   if (kind === 'keyword') return normalizeKeyword(value);
-  if (['choice', 'final', 'multi', 'order', 'strips', 'classify'].includes(kind)) return String(value).trim().toLowerCase();
+  if (['light', 'choice', 'final', 'multi', 'order', 'strips', 'classify'].includes(kind)) return String(value).trim().toLowerCase();
   return normalizeText(value);
 }
 
@@ -74,6 +74,7 @@ export function restoreState(model, raw) {
     const known = (xs, id) => xs.some(item => item.id === id);
     const list = (ids, items) => Array.isArray(ids) && new Set(ids).size === ids.length && ids.every(id => known(items, id));
     switch (inp.type) {
+      case 'light': require(typeof d.flipped === 'boolean' && list(d.sel, inp.options) && d.sel.length <= 1); break;
       case 'keyword': require(typeof d.key === 'string'); break;
       case 'text': require(typeof d.v === 'string'); break;
       case 'order': case 'strips': require(list(d.seq, inp.items) && d.seq.length <= (inp.use || inp.items.length)); break;

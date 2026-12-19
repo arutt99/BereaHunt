@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkAnswer, decipher, newState, actions, position, unlockedEvidence, puzzleOrder, normalizeText, restoreState } from '../site/scripts/engine.js';
 
-const source = JSON.parse(readFileSync(new URL('../docs/development-spoilers/v2/case-source.json', import.meta.url)));
+const source = JSON.parse(readFileSync(new URL('../docs/development-spoilers/v3/case-source.json', import.meta.url)));
 const model = JSON.parse(readFileSync(new URL('../site/content/adventure.json', import.meta.url)));
 
 test('every authored answer is accepted', async () => {
@@ -24,7 +24,7 @@ test('near-miss feedback fires and is never accepted', async () => {
 });
 
 test('text answers tolerate case, spacing and punctuation', async () => {
-  assert.equal((await checkAnswer('P5', model.puzzles.P5, ' 1895. ')).correct, true);
+  assert.equal((await checkAnswer('P5', model.puzzles.P5, ' WIRE. ')).correct, true);
   assert.equal((await checkAnswer('P1', model.puzzles.P1, 'T-a-b-o-r')).correct, true);
   assert.equal((await checkAnswer('P1', model.puzzles.P1, 'Berea')).correct, false);
   assert.equal(normalizeText('The  Quiet, Blue!'), 'quiet blue');
@@ -32,8 +32,8 @@ test('text answers tolerate case, spacing and punctuation', async () => {
 
 test('keyword cipher decodes only with the right key', () => {
   const cipher = model.puzzles.P1.input.cipher;
-  assert.match(decipher(cipher, 'TABOR'), /^THE LETTER IS A LIE/);
-  assert.doesNotMatch(decipher(cipher, 'MOUNTTABOR'), /LETTER/);
+  assert.match(decipher(cipher, 'TABOR'), /^THE STONE REMEMBERS/);
+  assert.doesNotMatch(decipher(cipher, 'MOUNTTABOR'), /REMEMBERS/);
 });
 
 test('progression, evidence gating and ending', () => {

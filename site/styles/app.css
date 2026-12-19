@@ -319,3 +319,32 @@ dialog:has(.compare) { width: min(96vw, 640px); max-width: none; max-height: 94d
 @media (prefers-color-scheme: dark) {
   .btn.danger, .seg-btn.on.seg-x { color: #21120e; }
 }
+
+/* Field instruments */
+.talk { border-block: 1px dashed var(--line); margin: 18px 0; padding: 13px 16px; background: var(--paper-2); border-radius: 4px; }
+.talk p { margin: 4px 0; font: italic 16px/1.6 var(--f-serif); }
+.plate { display: grid; grid-template-columns: 28px repeat(4, minmax(0, 1fr)); gap: 3px; padding: 6px; background: #182f37; border-radius: 6px; color: #f3d89b; }
+.plate span { display: grid; place-items: center; min-height: 32px; font: 600 16px var(--f-mono); }
+.cell { font: 18px var(--f-mono); background: #f6ebcf; color: #19323b; border: 0; min-height: 44px; border-radius: 3px; cursor: pointer; }
+.cell:active { background: #ffd875; }
+.plate-foot, .flip-line { display:flex; gap: 10px; justify-content: space-between; align-items: center; margin-top: 10px; }
+.reading { font: bold 23px var(--f-mono); letter-spacing: .2em; }
+.stocks { display:grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.stock { padding: 8px 6px; }
+.stock[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.light-table { padding: 5px; border: 6px solid #3b3023; border-radius: 6px; background: #29383d; }
+.light-table svg { display: block; width: 100%; }
+.light-caption { margin: 14px 0 6px; font: 17px var(--f-type); }
+.flip-line button { width:100%; }
+.measurements { font-size: 16px; }
+
+/* Numbered contact sheet and an explicit legend for evidence checks. */
+.prints .slots, .prints .pool { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.prints .slots { padding: 10px; border-radius: 6px; background: #272522; }
+.prints .slot .empty { color: #f2e4c9; border-color: #a99a7c; margin:0; min-height: 86px; padding: 6px; }
+.prints .card-btn { font: 600 16px/1.3 var(--f-ui); justify-content: center; align-items: center; padding: 10px 6px; text-align: center; min-height: 60px; }
+.prints .card-btn.placed { background: #fff4d8; color: #372c22; border-radius: 3px; flex-direction: column; gap: 6px; height: 100%; min-height:86px; }
+.prints .card-btn .n { font: 15px var(--f-type); line-height: 24px; background:#402d1c; color:#fff4d8; }
+.guide { font-size: 16px; padding: 12px; background: var(--paper-2); border-left: 3px solid var(--blue); }
+.choice[role="checkbox"] .tick { border-radius: 4px; }
+@media (max-width: 360px) { .cl-row .seg { display: grid; grid-template-columns: 1fr; } }

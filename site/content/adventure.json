@@ -1,13 +1,13 @@
 {
  "id": "berea-promenade",
- "contentVersion": "2.4.0",
+ "contentVersion": "3.0.0",
  "title": "The Promenade Letter",
  "subtitle": "A Berea investigation",
  "cast": [
   {
    "id": "helen",
    "name": "Dr. Helen Marsh",
-   "role": "Retired geologist. Outside reader for the auction. Found drowned on a Thursday night, nearly two weeks ago.",
+   "role": "Geologist. Reviewed Lot 112 for the auction house. Died on a Thursday night.",
    "fictional": true
   },
   {
@@ -31,7 +31,7 @@
   {
    "id": "owen",
    "name": "Owen Marsh",
-   "role": "Helen’s nephew, Claire’s brother. Inherits Helen’s house.",
+   "role": "Helen’s nephew and Claire’s brother. Buys at estate sales.",
    "fictional": true
   },
   {
@@ -46,11 +46,9 @@
    "name": "Fat Head’s Brewery",
    "address": "17450 Engle Lake Dr, Middleburg Heights, OH 44130",
    "mapUrl": "https://maps.google.com/?q=17450+Engle+Lake+Dr+Middleburg+Heights+OH+44130",
-   "arrival": "Order your drinks and get comfortable. This chapter is all on the phone; you don’t need to go anywhere or talk to anyone.",
+   "arrival": "You can stay at your table for this whole chapter.",
    "walk": "None.",
-   "notes": [
-    "The brewery is not part of the game. Normal hours and customer arrangements apply."
-   ]
+   "notes": []
   },
   "L1": {
    "name": "Berea Falls Scenic Overlook",
@@ -60,18 +58,17 @@
    "walk": "Short: a published estimate is about 80 yards from the lot to the overlook. Allowing for the lot itself, that is roughly 0.1–0.15 mile there and back. Not measured by us.",
    "notes": [
     "Stay on the deck and the designated path. No stream banks, railway land or scrambling.",
-    "If the path is icy, closed or too dark, stay in the car and use “Can’t access this clue.” You lose nothing.",
-    "Metroparks hours are 6 a.m.–11 p.m., but daylight matters more. Aim to be here before about 4:30 p.m. in winter."
+    "If the path is icy, closed or too dark, stay in the car and use “Can’t access this clue.” You lose nothing."
    ]
   },
   "L2": {
    "name": "Downtown Berea — north end of Coe Lake Park",
    "address": "Just south of E. Bridge Street, where Seminary Street continues south as Veterans Parkway, Berea, OH 44017",
    "mapUrl": "https://maps.google.com/maps?q=41.3654154,-81.8516549",
-   "arrival": "Park free in the city lot behind City Hall (11 Berea Commons), toward its east end, beside Veterans Parkway (the short road that continues Seminary Street south of E. Bridge Street). The brown Ohio Historical Marker stands beside Veterans Parkway at the north end of Coe Lake Park, near the lot’s northeast corner, about 300 feet south of E. Bridge Street. Free downtown street parking also works.",
+   "arrival": "Use the free municipal lot behind City Hall (11 Berea Commons). The east end is closest. Find the Ohio Historical Marker by Veterans Parkway at the north end of the park, about 300 feet south of E. Bridge Street. The map pin is the marker, not a parking space.",
    "walk": "About 0.25–0.3 mile for both markers and back, from the lot’s east end (about 0.1 mile more each way from its far west end). Map estimates, not walked.",
    "notes": [
-    "You will visit two markers about 650 feet apart, on the same north–south line, on either side of E. Bridge Street. Cross Bridge Street with care. You don’t need to go into any building.",
+    "Stay on public sidewalks and use a suitable crossing. No need to enter a building. If the walk would be too long, use the backup from a comfortable spot.",
     "If a marker is missing, unreadable or too dark to read, use “Can’t access this clue” for the full official text.",
     "Don’t play the game in the parking lot itself (city park rules). Sidewalks, benches or your car once you’ve left the lot are all fine."
    ]
@@ -83,18 +80,17 @@
    "number": 1,
    "title": "The Envelope",
    "location": "L0",
-   "intro": "Your drinks arrive with something you didn’t order. The bartender sets a cream envelope on the bar between you. Both your names are on the front in careful blue ink. A woman left it yesterday, they say, and asked them to hold it until you came in.\n\nYou open it. Inside is a thick case folder with a handwritten letter clipped to the front.",
+   "intro": "There’s a cream envelope under your drinks. Both your names, in blue pencil. Inside, a note from Claire Marsh.",
    "puzzles": [
     "P1",
     "P2"
    ],
-   "outro": "Helen’s first message is open, and so is her first destination. Finish your drinks — there’s no hurry. When you’re ready, drive to the falls.",
+   "outro": "Keep the other frames on file. When you’re ready, open the directions before setting off.",
    "letter": "E01",
-   "aside": "In real life the envelope is here on the phone. Nobody at Fat Head’s is part of the game, so there’s nothing to ask for.",
+   "aside": "The envelope is part of the story. Everything you need is on this phone.",
    "brief": [
-    "Find out what Helen discovered about the Baldwin letter, and who wanted her stopped.",
-    "Her clues will send you to a few places around Berea. Each chapter tells you where to go next. At the end you’ll name one person.",
-    "Start with Helen’s notebook. The rest of the folder is background, and it stays in the Case file whenever you need it."
+    "Finish Helen’s investigation. Was the letter genuine? Who did she arrange to meet?",
+    "Start with her notebook. Wait for confirmed directions before you travel."
    ]
   },
   {
@@ -102,32 +98,33 @@
    "number": 2,
    "title": "Where the Stone Breaks",
    "location": "L1",
-   "intro": "Helen spent forty years reading rock. Whatever she meant you to understand, she meant you to understand it here, watching the river work.",
+   "intro": "In the blue folder, Helen drew the place from the side. Beside the drawing are five small labels from one of her field classes. Four pinholes in the page.",
    "puzzles": [
     "P3",
     "P4"
    ],
-   "outro": "Helen went to meet someone the night she died. To prove what she found, you have to read the same stones she read — in town, where the quarries began."
+   "outro": "A blue circle on the back of the fourth print matches a mark in Helen’s notebook. Take that print with you."
   },
   {
    "id": "C3",
    "number": 3,
    "title": "Words in Stone",
    "location": "L2",
-   "intro": "Helen’s last notebook page has no date and no name. It has one paragraph in her handwriting, which wanders more than usual. Claire thought it was a poem. It isn’t.",
+   "intro": "The fourth print is a copy of an old photograph. A square of transparent film is tucked behind it. Helen drew a compass across the top.",
    "puzzles": [
     "P5",
     "P6"
    ],
-   "outro": "Now you know what Helen knew. Someone else knew it too. Find somewhere comfortable — a bench, a café, your car once you’ve left the lot — and open the last folder."
+   "outro": "Find somewhere comfortable and safely stopped. If you parked in the city lot, leave it before continuing. The rest of the work fits on the phone."
   },
   {
    "id": "C4",
    "number": 4,
-   "title": "The Pit at Night",
+   "title": "The other half",
    "location": null,
-   "intro": "Claire has requested the records she can legally get. They arrived this afternoon, and they are short. Everything in them is accurate.",
+   "intro": "Claire found a packet of contact prints in the drawer under the lamp. Four upper halves, all from the same paper sale. Helen thought the letter might be the lower half of one of them.\n\nThere’s a collection register too, and a copy of the records from Thursday night.",
    "puzzles": [
+    "P9",
     "P7",
     "P8"
    ],
@@ -142,43 +139,39 @@
    "blocks": [
     {
      "t": "date",
-     "x": "Helen’s house, late"
+     "x": "For the two at the end of the bar"
     },
     {
      "t": "p",
-     "x": "If you’re reading this, the bartender kept the envelope for you. Forgive me for leaving it at a bar. I didn’t trust a phone or an inbox with this, and Aunt Helen always said Fat Head’s was where she’d find you two."
+     "x": "You knew my aunt Helen. White hair, green field jacket. Did the Saturday crossword in ink and let you think you’d beaten her."
     },
     {
      "t": "p",
-     "x": "You’ll know her from the bar: white hair, field jacket, the Saturday crossword in pen. She thought a lot of you. “The only two people in that place who actually notice things,” she said."
+     "x": "They found her in the water at Larkmoor on Thursday night. The police think she slipped. Forty years mapping quarries and I never once saw her go near a ledge in the dark."
     },
     {
      "t": "p",
-     "x": "Eleven days ago Helen was found drowned at the old Larkmoor pit, a flooded private quarry outside town. It was a Thursday night. The police say she slipped on a wet ledge in the dark. Helen spent forty years on quarry edges and never once went near one at night. She used to lecture ME about it."
+     "x": "That week an auction house had asked her to check a letter signed by John Baldwin. He’s the man who found that Berea sandstone made fine grindstones. If it’s real, it could fetch $85,000."
     },
     {
      "t": "p",
-     "x": "Here’s what the police don’t know. Helen was checking a letter for Halberd & Finch, the Cleveland auction house, before they sell it. It’s supposedly written in 1849 by John Baldwin, the man who found in the 1830s that Berea’s sandstone made superb grindstones. It could fetch $85,000. Helen died before she finished her report on it."
+     "x": "She mailed me this folder the day she died. On the envelope, in pencil, she wrote:"
     },
     {
      "t": "p",
-     "x": "The last time I saw her, she was cross about the paperwork. She’d asked the dealer who consigned the letter where it came from, and he couldn’t tell her. He’d bought it through an agent, and the estate was never named to him. “There’s exactly one person who can answer that,” she said, “and they’re not returning my calls.”"
+     "x": "“If I’m wrong, why did somebody offer me money to stop looking for a blank piece of paper?”"
     },
     {
      "t": "p",
-     "x": "The day she died, she mailed me copies of the letter, the sale paperwork and pages from her notebook. Half of it is in some code of hers. The day after the funeral, someone rang the house asking whether Helen had left any papers. They wouldn’t give a name."
+     "x": "I keep coming back to that word. Blank."
     },
     {
      "t": "p",
-     "x": "I don’t think she slipped. I think something about that letter got her killed. She didn’t leave me answers, but she left a trail, and I think she meant someone to follow it. I think she meant you."
-    },
-    {
-     "t": "p",
-     "x": "It’s all in this folder. If she was wrong, tell me, and I’ll let it go."
+     "x": "Will you finish what she started?"
     },
     {
      "t": "sig",
-     "x": "— Claire Marsh"
+     "x": "Claire"
     }
    ]
   },
@@ -186,7 +179,7 @@
    "title": "The Promenade Letter (Lot 112)",
    "kind": "letter",
    "fictional": true,
-   "caption": "Auction catalogue transcription of a letter dated 12 June 1849, signed “J. Baldwin.” The text and the letter are fictional.",
+   "caption": "Catalogue transcription • Lot 112",
    "blocks": [
     {
      "t": "date",
@@ -214,12 +207,12 @@
     {
      "t": "line",
      "id": "d",
-     "x": "On the Sabbath the brethren of the Congregational church gather beneath their meeting-house spire, a full hundred feet above the square."
+     "x": "On the Sabbath, Berea’s First Congregational church draws a crowd beneath its spire, a full hundred feet above the square."
     },
     {
      "t": "line",
      "id": "e",
-     "x": "And where the old pit lies, all is now nothing but a quiet, blue body of water, glimmering in the sunlight."
+     "x": "Yesterday I passed a hollow once full of busy sounds. There was nothing but a quiet, blue body of water, glimmering in the sunlight."
     },
     {
      "t": "close",
@@ -238,27 +231,19 @@
    "blocks": [
     {
      "t": "hand",
-     "x": "Lot 112. Paper is old — rag, right weight. Ink is right. The LOOK is right."
+     "x": "Lot 112. Good rag paper. Good ink. A torn edge where a clean one ought to be."
     },
     {
      "t": "hand",
-     "x": "It’s the words."
-    },
-    {
-     "t": "hand",
-     "x": "If I’m right: V. loses $85,000. D. signed the catalogue. O. keeps asking about the house."
-    },
-    {
-     "t": "hand",
-     "x": "Writing the rest my way. My emails are being read — I’m sure of it."
+     "x": "The auction house keeps copies of my reports. This part stays between us."
     },
     {
      "t": "cipher",
-     "x": "SER IRSSRP FQ T IFR. SER QSLKR PRJRJARPQ. ARDFK WERPR SER PFVRP APRTHQ FS."
+     "x": "SER QSLKR PRJRJARPQ. QSTPS TS CPTJR SEPRR. STHR SER AIUR CLIORP."
     },
     {
      "t": "hand",
-     "x": "Key: the name that lost the toss. One word."
+     "x": "Key = the name that lost the toss. One word."
     }
    ]
   },
@@ -278,7 +263,7 @@
     }
    ],
    "source": {
-    "label": "City of Berea, “History: A History Set in Stone” (reviewed 2026-11-12)",
+    "label": "City of Berea, “History: A History Set in Stone” (reviewed 2026-12-18)",
     "url": "https://www.cityofberea.org/326/History"
    }
   },
@@ -327,23 +312,23 @@
      "rows": [
       [
        "Item",
-       "Letter, signed J. Baldwin, 1849"
+       "Letter signed J. Baldwin, 1849"
       ],
       [
-       "Bought from",
-       "Iris Calloway, Calloway Paper Conservation, acting as agent for a private estate"
+       "Seller",
+       "Calloway Paper Conservation, acting for an unnamed estate"
       ],
       [
-       "Price paid",
-       "$4,000"
-      ],
-      [
-       "Provenance",
-       "Estate details held by seller; not disclosed to buyer"
+       "Buyer",
+       "Hale Antiques"
       ],
       [
        "Date",
        "20 February"
+      ],
+      [
+       "Price paid",
+       "$4,000"
       ]
      ]
     },
@@ -353,19 +338,37 @@
      "rows": [
       [
        "Object",
-       "Single sheet, one fold, iron-gall ink"
-      ],
-      [
-       "Treatment",
-       "Humidified, flattened, two edge tears repaired"
+       "Lot 112. Single sheet. Torn upper edge."
       ],
       [
        "Observation",
-       "Paper and ink consistent with the mid-19th century"
+       "Rag paper and iron-gall ink consistent with the mid-19th century."
       ],
       [
        "Signed",
        "I. Calloway"
+      ]
+     ]
+    },
+    {
+     "t": "form",
+     "head": "Paper sale • desk numbers (12 February)",
+     "rows": [
+      [
+       "V. Hale",
+       "Consignor · desk 14"
+      ],
+      [
+       "D. Pruitt",
+       "Catalogue · desk 31"
+      ],
+      [
+       "O. Marsh",
+       "Estate buyer · desk 26"
+      ],
+      [
+       "I. Calloway",
+       "Paper specialist · desk 41"
       ]
      ]
     }
@@ -378,7 +381,7 @@
    "blocks": [
     {
      "t": "hand",
-     "x": "THE LETTER IS A LIE. THE STONE REMEMBERS. BEGIN WHERE THE RIVER BREAKS IT."
+     "x": "THE STONE REMEMBERS. START AT FRAME THREE. TAKE THE BLUE FOLDER."
     }
    ]
   },
@@ -392,14 +395,14 @@
      "t": "pin",
      "id": "coe",
      "head": "Coe Lake (north end)",
-     "x": "Heart of the old sandstone quarries. The “Big Quarry” here filled with water after the work stopped.",
+     "x": "The site of the Big Quarry, where water gradually filled the excavated basin.",
      "source": "Ohio Historical Marker 16-18"
     },
     {
      "t": "pin",
      "id": "falls",
      "head": "Berea Falls",
-     "x": "The Rocky River pours over Berea sandstone. Where the shale underneath wears away, the sandstone on top cracks and breaks off.",
+     "x": "The Rocky River drops over ledges of Berea sandstone. A working river in a town of still water.",
      "source": "Cleveland Metroparks"
     },
     {
@@ -429,11 +432,11 @@
     },
     {
      "t": "hand",
-     "x": "A waterfall here isn’t water winning. It’s stone losing, in order. Put it in order and you’ll see how Lot 112 fails too: a hard, honest face over something soft."
+     "x": "Read a ledge from the inside out. A is tough sandstone. B is softer shale. Water can get to B through cracks in A."
     },
     {
      "t": "hand",
-     "x": "Stand at the rail. Watch the lip. Ask what’s holding it up."
+     "x": "One label belongs to my class on making lakes. Set it aside. Keep the other four in cause-and-effect order."
     }
    ]
   },
@@ -448,7 +451,7 @@
     }
    ],
    "source": {
-    "label": "Cleveland Metroparks, Berea Falls Scenic Overlook (reviewed 2026-11-12)",
+    "label": "Cleveland Metroparks, Berea Falls Scenic Overlook (reviewed 2026-12-18)",
     "url": "https://www.clevelandmetroparks.com/parks/visit/parks/rocky-river-reservation/berea-falls-scenic-overlook"
    }
   },
@@ -456,7 +459,7 @@
    "title": "The torn page",
    "kind": "strips",
    "fictional": true,
-   "caption": "Torn up and mailed loose in the envelope. Six scraps; one is from a different page."
+   "caption": "Five strips form the appointment. A sixth comes from a different sheet. Check the edges as well as the words."
   },
   "E12": {
    "title": "Helen’s meeting page, restored",
@@ -465,23 +468,27 @@
    "blocks": [
     {
      "t": "hand",
-     "x": "Thursday — 7:30 pm"
+     "x": "Thursday · 7:30 pm"
     },
     {
      "t": "hand",
-     "x": "Larkmoor pit, by the north ledge."
+     "x": "Larkmoor pit, north ledge."
     },
     {
      "t": "hand",
-     "x": "Meeting the one person who knows"
+     "x": "I’m meeting whoever signed"
     },
     {
      "t": "hand",
-     "x": "where the paper truly came from."
+     "x": "for the other half of the sheet."
     },
     {
      "t": "hand",
-     "x": "If I’m right, the letter dies tonight."
+     "x": "Bring the photograph. Go alone."
+    },
+    {
+     "t": "p",
+     "x": "On the reverse, in Helen’s hand: “Only one person collected that piece. They agreed to meet me.”"
     }
    ]
   },
@@ -496,11 +503,11 @@
     },
     {
      "t": "hand",
-     "x": "Where have I read this before?"
+     "x": "Set the first column where the old camera looked. Then go clockwise, one quarter turn per digit."
     },
     {
      "t": "hand",
-     "x": "Go and stand where the photographer stood."
+     "x": "Use the year those words were written, one digit at a time. The four letters tell you what to look for in the paper."
     }
    ]
   },
@@ -532,7 +539,7 @@
     }
    ],
    "source": {
-    "label": "Ohio History Connection, Remarkable Ohio, marker 16-18 (reviewed 2026-11-12)",
+    "label": "Ohio History Connection, Remarkable Ohio, marker 16-18 (reviewed 2026-12-18)",
     "url": "https://remarkableohio.org/marker/16-18-berea-sandstone-quarries-the-big-quarry/"
    }
   },
@@ -552,7 +559,7 @@
     }
    ],
    "source": {
-    "label": "Ohio History Connection, Remarkable Ohio, marker 20-18 (reviewed 2026-11-12)",
+    "label": "Ohio History Connection, Remarkable Ohio, marker 20-18 (reviewed 2026-12-18)",
     "url": "https://remarkableohio.org/marker/20-18-the-berea-triangle/"
    }
   },
@@ -572,7 +579,7 @@
     }
    ],
    "source": {
-    "label": "Ohio History Connection, Remarkable Ohio, marker 82-18 (reviewed 2026-11-12)",
+    "label": "Ohio History Connection, Remarkable Ohio, marker 82-18 (reviewed 2026-12-18)",
     "url": "https://remarkableohio.org/marker/82-18-first-congregational-united-church-of-christ-of-berea/"
    }
   },
@@ -583,11 +590,11 @@
    "blocks": [
     {
      "t": "p",
-     "x": "The paper is genuinely old. The words are not. Whoever wrote the letter built it from modern historical markers. They copied the true details and got caught by two they couldn’t have known in 1849: a church that didn’t exist yet, under a spire added in 1954, and a student’s description of a flooded quarry from 1895."
+     "x": "The letter is dated 1849. It describes a spire added in 1954. The same text echoes a passage from 1895, but the spire alone settles the question."
     },
     {
      "t": "p",
-     "x": "Anyone selling the letter would want that kept quiet. Only one person could explain where the paper really came from."
+     "x": "An old sheet can pass a materials test. A writer still has to get the century right."
     }
    ]
   },
@@ -598,39 +605,39 @@
    "blocks": [
     {
      "t": "form",
-     "head": "County medical examiner — summary",
+     "head": "Examiner’s summary",
      "rows": [
       [
-       "Deceased",
-       "Helen Marsh, 71"
-      ],
-      [
        "Place",
-       "Larkmoor pit (private, flooded quarry), north ledge"
+       "Larkmoor pit • north ledge"
       ],
       [
-       "Estimated time of death",
-       "Between 7:15 pm and 8:30 pm, Thursday"
+       "Time of death",
+       "Thursday, 7:15–8:30 pm. Use the whole window."
       ]
      ]
     },
     {
      "t": "form",
-     "head": "Drive times to the Larkmoor pit (typical evening)",
+     "head": "Reconstruction • minimum travel to the ledge",
      "rows": [
       [
-       "From downtown Berea",
-       "about 15 minutes"
+       "Berea shop",
+       "15 minutes"
       ],
       [
-       "From downtown Cleveland",
-       "about 35 minutes"
+       "Cleveland office",
+       "35 minutes"
       ],
       [
-       "From Cleveland Hopkins Airport",
-       "about 20 minutes"
+       "Airport",
+       "20 minutes"
       ]
      ]
+    },
+    {
+     "t": "p",
+     "x": "All four accounts below are accurate. These are the earliest possible travel times for this case. There is no record of anyone’s route after leaving."
     }
    ]
   },
@@ -641,57 +648,59 @@
    "blocks": [
     {
      "t": "form",
-     "head": "Victor Hale",
+     "head": "Clock check • Thursday",
      "rows": [
       [
-       "Source",
-       "Public video archive of Hale Antiques’ weekly livestream, broadcast from the Berea shop"
+       "Shop stream",
+       "The displayed clock is 10 minutes fast."
       ],
       [
-       "Record",
-       "Live from 6:30 pm to 7:05 pm. Nothing else on record that evening."
+       "Office log",
+       "The clock is 15 minutes slow."
+      ],
+      [
+       "Airline and phone logs",
+       "Local time, correct."
       ]
      ]
     },
     {
      "t": "form",
-     "head": "Dana Pruitt",
+     "head": "Victor Hale • shop",
      "rows": [
       [
-       "Source",
-       "Halberd & Finch building access log, downtown Cleveland"
-      ],
-      [
-       "Record",
-       "Badged in at 1:10 pm, badged out at 8:20 pm. The doors log every exit, and there were no others."
+       "Stream",
+       "Visible in the shop until 7:42 pm by the stream clock."
       ]
      ]
     },
     {
      "t": "form",
-     "head": "Owen Marsh",
+     "head": "Dana Pruitt • office",
      "rows": [
       [
-       "Source",
-       "Airline boarding and arrival record"
-      ],
-      [
-       "Record",
-       "Flight from Denver landed at Cleveland Hopkins at 10:10 pm. Owen was aboard."
+       "Access",
+       "In at 1:10 pm. Only exit at 7:50 pm by the office clock. Every exit is logged."
       ]
      ]
     },
     {
      "t": "form",
-     "head": "Iris Calloway",
+     "head": "Owen Marsh • flight",
      "rows": [
       [
-       "Source",
-       "Mobile carrier record (obtained by Claire’s lawyer)"
-      ],
+       "Arrival",
+       "On board from 6:05 pm through landing in Cleveland at 8:17 pm."
+      ]
+     ]
+    },
+    {
+     "t": "form",
+     "head": "Iris Calloway • phone",
+     "rows": [
       [
-       "Record",
-       "Phone switched off from 7:02 pm to 9:40 pm. Nothing else on record that evening."
+       "Network",
+       "Phone offline from 7:02 pm through 9:40 pm. No location record."
       ]
      ]
     }
@@ -704,11 +713,158 @@
    "blocks": [
     {
      "t": "p",
-     "x": "Owen was in the air until after 10:00 pm. Dana was inside her Cleveland building until 8:20 pm. With a drive of about 35 minutes, she couldn’t have reached the pit before about 8:55 pm, well after the latest time of death. Even a fast drive can’t close a gap that wide."
+     "x": "Victor could reach the ledge at 7:47 pm. Nothing places Iris elsewhere. Both had opportunity at some point in the window. Dana and Owen could arrive no earlier than 8:40 and 8:37 respectively."
+    }
+   ]
+  },
+  "E08": {
+   "title": "Inside the blue folder",
+   "kind": "notebook",
+   "fictional": true,
+   "blocks": [
+    {
+     "t": "hand",
+     "x": "Proof sheet • four different places, one print each."
     },
     {
+     "t": "hand",
+     "x": "The public promenade comes immediately before the two quarries joined by water."
+    },
+    {
+     "t": "hand",
+     "x": "I photographed the Big Quarry later than the joined pair. Never put those two water pictures next to each other."
+    },
+    {
+     "t": "hand",
+     "x": "Don’t mistake my print order for driving directions."
+    }
+   ]
+  },
+  "E21": {
+   "title": "Field reading • the plate",
+   "kind": "notebook",
+   "fictional": true,
+   "blocks": [
+    {
+     "t": "hand",
+     "x": "Camera facing north. Nokes, 1895. Plate reads WIRE."
+    },
+    {
+     "t": "hand",
+     "x": "In old paper, the wires of the mould can leave pale parallel lines. Hold a sheet up to the light to see them."
+    }
+   ]
+  },
+  "E22": {
+   "title": "Instructions taped to the lamp",
+   "kind": "notebook",
+   "fictional": true,
+   "blocks": [
+    {
+     "t": "hand",
+     "x": "I photographed the letter from the front. The four upper pieces were photographed from behind, with the tear still at the bottom."
+    },
+    {
+     "t": "hand",
+     "x": "Turn the upper prints over like a page. The torn edge has to fit all the way across. The pale lines have to run straight through it."
+    },
+    {
+     "t": "hand",
+     "x": "Only one piece came from my sheet. Keep the stock number."
+    }
+   ]
+  },
+  "E23": {
+   "title": "Match report • contact prints",
+   "kind": "records",
+   "fictional": true,
+   "blocks": [
+    {
      "t": "p",
-     "x": "Victor and Iris both had time. Records alone can’t choose between them."
+     "x": "The matching upper piece is stock 64. Helen was looking for whoever signed for that piece. There is a paper sale desk list in the original paperwork."
+    }
+   ]
+  },
+  "E24": {
+   "title": "Paper sale • collection register",
+   "kind": "records",
+   "fictional": true,
+   "blocks": [
+    {
+     "t": "p",
+     "x": "Original counter slips • 12 February. Every collector signed in person using their paper sale desk number. One handover per piece. The billing account could belong to someone else."
+    },
+    {
+     "t": "form",
+     "head": "Counterfoil 7",
+     "rows": [
+      [
+       "Stock",
+       "46 · upper"
+      ],
+      [
+       "Billed to",
+       "Desk 41"
+      ],
+      [
+       "Collected by",
+       "Desk 14"
+      ]
+     ]
+    },
+    {
+     "t": "form",
+     "head": "Counterfoil 8",
+     "rows": [
+      [
+       "Stock",
+       "16 · upper"
+      ],
+      [
+       "Billed to",
+       "Desk 41"
+      ],
+      [
+       "Collected by",
+       "Desk 31"
+      ]
+     ]
+    },
+    {
+     "t": "form",
+     "head": "Counterfoil 9",
+     "rows": [
+      [
+       "Stock",
+       "64 · upper"
+      ],
+      [
+       "Billed to",
+       "Desk 14"
+      ],
+      [
+       "Collected by",
+       "Desk 41"
+      ]
+     ]
+    },
+    {
+     "t": "form",
+     "head": "Counterfoil 10",
+     "rows": [
+      [
+       "Stock",
+       "61 · upper"
+      ],
+      [
+       "Billed to",
+       "Desk 31"
+      ],
+      [
+       "Collected by",
+       "Desk 26"
+      ]
+     ]
     }
    ]
   }
@@ -716,8 +872,8 @@
  "puzzles": {
   "P1": {
    "chapter": "C1",
-   "title": "Helen’s code",
-   "objective": "Find Helen’s key word and use it to read her coded line.",
+   "title": "The margin",
+   "objective": "Find the key word and read Helen’s private note.",
    "evidence": [
     "E03",
     "E04",
@@ -728,8 +884,8 @@
    "input": {
     "type": "keyword",
     "label": "Key word",
-    "help": "Type a key word. The decoder rebuilds Helen’s alphabet: the key word first (skipping repeated letters), then the rest of A–Z in order. Then it decodes her line.",
-    "cipher": "SER IRSSRP FQ T IFR. SER QSLKR PRJRJARPQ. ARDFK WERPR SER PFVRP APRTHQ FS."
+    "help": "Try one word. Watch for a readable message below.",
+    "cipher": "SER QSLKR PRJRJARPQ. QSTPS TS CPTJR SEPRR. STHR SER AIUR CLIORP."
    },
    "answers": [
     "b165c229fd41a51381033943aa74d9c45aac360a99acc4f67eec76b4f5171715"
@@ -741,98 +897,103 @@
     "79a2cc9f755954c4764c56a88db2fadea81a48d3ab8ddc45a77c12c58fa9dc5a": "That’s the call, not a name."
    },
    "hints": [
-    "The key is in the clipping Helen pinned to the page. A coin decided between two names.",
-    "Berea won the toss. What was the other name?",
-    "The losing name was Tabor (as in Mount Tabor). Helen said one word, so try TABOR."
+    "Look for a page that tells a story about a choice.",
+    "The toss chose between two possible names for the same place.",
+    "Berea won. The other name appears in both a short form and a longer one in parentheses. Use the single word they share."
    ],
    "reveal": {
     "answer": "TABOR",
-    "why": "The clipping says Berea was chosen over “Tabor (Mount Tabor)” on a coin toss. Helen’s key is “the name that lost the toss. One word,” so the key is TABOR. Her alphabet is T A B O R followed by the unused letters C D E F G H I J K L M N P Q S U V W X Y Z. Each coded letter stands where its plain letter sits in the normal alphabet, so T→A, A→B, B→C, O→D, R→E, and so on. Decoded: “THE LETTER IS A LIE. THE STONE REMEMBERS. BEGIN WHERE THE RIVER BREAKS IT.”"
+    "why": "The clipping describes the toss that gave Berea its name. Mount Tabor lost. Helen wants one word, Tabor. Her alphabet begins T A B O R and continues with the unused letters in order. The tool pairs that row with ordinary A through Z, so T reads as A, A as B, and so on. The whole note reads “THE STONE REMEMBERS. START AT FRAME THREE. TAKE THE BLUE FOLDER.”"
    },
    "grants": [
     "E06"
    ],
-   "story": "In plain English the line looks different. The capitals are pressed hard into the page, and the last word is underlined twice. Whatever Helen found, she wouldn’t trust it to an email. She trusted it to a coin toss from 1836, and to whoever cared enough to look it up.",
+   "story": "There are four small prints inside the blue folder. Somebody cut the numbers off.",
    "focus": 2
   },
   "P2": {
    "chapter": "C1",
-   "title": "Where the river breaks it",
-   "objective": "Which of Helen’s pinned places does her message send you to?",
+   "title": "Four missing numbers",
+   "objective": "Put the four prints in order. Use Helen’s message to identify your destination.",
    "evidence": [
-    "E06",
-    "E07"
-   ],
-   "input": {
-    "type": "choice",
-    "options": [
-     {
-      "id": "coe",
-      "label": "Coe Lake (north end)"
-     },
-     {
-      "id": "falls",
-      "label": "Berea Falls"
-     },
-     {
-      "id": "wallace",
-      "label": "Wallace Lake"
-     },
-     {
-      "id": "triangle",
-      "label": "The Triangle"
-     }
-    ]
-   },
-   "answers": [
-    "4f39d9805eebb50acef48d343953e9a0e280b77981b3e1e094163b4f64e54a9e"
-   ],
-   "near": {
-    "fd9d13a710d0b281d259d3fa8ed0ae194c35f7122bebb74f8cec678e653de4f7": "Water and stone, yes — but still water. Nothing there is breaking now.",
-    "c0b086534c8500235de41dd4ba592d1ad5c5144521da91eefd0dec5d39455e7e": "Flooded quarries, not a river.",
-    "02314cf74c22f9af6db76ce95b954121b982298810a22f3ecfc36090dd4d641f": "Stone lies beneath it, but there’s no river."
-   },
-   "hints": [
-    "Helen’s line has three parts: a river, the stone, and something breaking.",
-    "Only one pin has a river, and stone actively breaking.",
-    "Berea Falls: the river undermines the sandstone until it breaks off."
-   ],
-   "reveal": {
-    "answer": "Berea Falls",
-    "why": "“Begin where the river breaks it” — “it” is the stone from the line before. Coe Lake and Wallace Lake are still, flooded quarries. The Triangle has no river. Only at Berea Falls does a river break stone: Metroparks describes the Rocky River wearing away the shale until the sandstone above breaks off."
-   },
-   "grants": [],
-   "story": "Four pins, and only one where the water still moves. Helen’s ink on that pin is darker than on the others, as if she went over it twice."
-  },
-  "P3": {
-   "chapter": "C2",
-   "title": "How the stone loses",
-   "objective": "Put Helen’s four cards in the order the falls actually formed.",
-   "evidence": [
-    "E09"
-   ],
-   "onSite": "From the overlook deck, look at the falls: water sliding over a hard edge of rock and dropping below. Then sort the cards.",
-   "fallback": [
-    "E10"
+    "E08",
+    "E07",
+    "E06"
    ],
    "input": {
     "type": "order",
     "items": [
      {
+      "id": "coe",
+      "x": "Coe Lake (north end)"
+     },
+     {
+      "id": "falls",
+      "x": "Berea Falls"
+     },
+     {
+      "id": "wallace",
+      "x": "Wallace Lake"
+     },
+     {
+      "id": "triangle",
+      "x": "The Triangle"
+     }
+    ],
+    "noun": "Frame",
+    "layout": "prints"
+   },
+   "answers": [
+    "383a42f369420cca60efb3d40d33747c5c07a2d7c58b77ed81e5f2dae02b3238"
+   ],
+   "near": {},
+   "hints": [
+    "Her four prints and her travel instructions are separate. Look at the notes inside the folder.",
+    "Two prints are a fixed pair. One water picture has to come later, with space between them.",
+    "Try sliding the fixed pair right by one position. Can you still leave a gap before the other water picture? Check the decoded note for the frame you need."
+   ],
+   "reveal": {
+    "answer": "The Triangle • Wallace Lake • Berea Falls • Coe Lake",
+    "why": "The deed identifies the Triangle, and the two joined quarries identify Wallace Lake. Those prints must be adjacent in that order. Coe Lake has to come after Wallace with a print between. The only space for the pair is 1–2, leaving Coe at 4. That puts Berea Falls at 3, the frame named in the decoded note."
+   },
+   "grants": [],
+   "story": "Someone has written on the back of the third print. “I took Claire here to show her how something solid gives way. She was six. All she wanted was to see a train.”",
+   "talk": "One of you place the pair you’re sure of. Let the other try to prove it belongs somewhere else."
+  },
+  "P3": {
+   "chapter": "C2",
+   "title": "Under the lip",
+   "objective": "Arrange four labels in cause-and-effect order. Read the letters down the side.",
+   "evidence": [
+    "E09"
+   ],
+   "onSite": "From the public overlook, trace the drop with your eye. Which part of the sketch carries the water out over open space? Stay on the path or deck. Use the reference if the view is poor.",
+   "fallback": [
+    "E10"
+   ],
+   "input": {
+    "type": "order",
+    "use": 4,
+    "items": [
+     {
+      "id": "under",
+      "x": "L  ·  A shelf projects over a hollow."
+     },
+     {
+      "id": "lake",
+      "x": "R  ·  Two pits flood and join."
+     },
+     {
       "id": "break",
-      "x": "The unsupported sandstone cracks and breaks off — a falls is born."
+      "x": "D  ·  A block drops off the lip."
      },
      {
       "id": "seep",
-      "x": "River water seeps down through cracks in the hard sandstone."
-     },
-     {
-      "id": "under",
-      "x": "With nothing beneath it, the sandstone ledge hangs out over empty space."
+      "x": "F  ·  Water works its way through cracks in A."
      },
      {
       "id": "shale",
-      "x": "The soft shale below the sandstone wears away."
+      "x": "O  ·  Part of layer B washes away."
      }
     ]
    },
@@ -840,22 +1001,22 @@
     "870dd7d2cdec91cc890cd374a8f8649b9c1bde6c6b249c17de0376ef17910d48"
    ],
    "hints": [
-    "The hard layer is on top and the soft one is below. Which one can the water attack first, and how does it get there?",
-    "Water has to get down to the soft layer before anything else can happen.",
-    "Seep through cracks → soft shale wears away → sandstone left hanging → sandstone breaks off."
+    "The drawing is a side view. Match the horizontal lip to the change in height you see.",
+    "Follow the water from the upper surface into the cracks. Which layer gives way first?",
+    "Look for a cause for the hollow in the sketch, then decide whether the roof of the hollow could break loose before it lost support."
    ],
    "reveal": {
-    "answer": "Seep → shale wears → ledge hangs → breaks off",
-    "why": "The sandstone is the hard top layer, so the water can’t cut it head-on. It seeps through cracks to the soft shale below. As the shale wears away, the sandstone above loses its support and juts out. Eventually it breaks off, and the breaks make the falls. This is the Metroparks explanation. Helen’s point: a hard, honest face can fail because of what’s underneath it."
+    "answer": "FOLD • cracks, erosion, overhang, collapse",
+    "why": "Water travels down through the cracks. The softer shale wears away, leaving sandstone hanging over a hollow. Only then does the unsupported edge break. Flooding two neighboring pits describes another picture in the folder. The labels spell FOLD in that order."
    },
    "grants": [],
-   "story": "Hard on top, soft underneath, and the hard face falls anyway. Helen wasn’t teaching geology. She was telling you how Lot 112 would come apart. Folded behind the sketch, where you’d only find it after reading it, are six torn scraps of notebook paper.",
+   "story": "You open the fold along the spine of the folder. Several strips of paper slide out. Helen has written on both sides.",
    "near": {}
   },
   "P4": {
    "chapter": "C2",
-   "title": "The torn page",
-   "objective": "Rebuild Helen’s torn page. One scrap doesn’t belong.",
+   "title": "A private appointment",
+   "objective": "Restore the five strips of the appointment. One belongs to another page.",
    "evidence": [
     "E11"
    ],
@@ -865,42 +1026,42 @@
     "items": [
      {
       "id": "s4",
-      "x": "where the paper truly came from.",
+      "x": "for the other half of the sheet.",
       "top": 4,
       "bottom": 2,
       "paper": "a"
      },
      {
       "id": "sx",
-      "x": "Pick up milk, call Claire re: Sunday",
+      "x": "for the auction house delivery.",
       "top": 5,
       "bottom": 5,
       "paper": "b"
      },
      {
       "id": "s1",
-      "x": "Thursday — 7:30 pm",
+      "x": "Thursday · 7:30 pm",
       "top": 0,
       "bottom": 3,
       "paper": "a"
      },
      {
       "id": "s5",
-      "x": "If I’m right, the letter dies tonight.",
+      "x": "Bring the photograph. Go alone.",
       "top": 2,
       "bottom": 0,
       "paper": "a"
      },
      {
       "id": "s2",
-      "x": "Larkmoor pit, by the north ledge.",
+      "x": "Larkmoor pit, north ledge.",
       "top": 3,
       "bottom": 1,
       "paper": "a"
      },
      {
       "id": "s3",
-      "x": "Meeting the one person who knows",
+      "x": "I’m meeting whoever signed",
       "top": 1,
       "bottom": 4,
       "paper": "a"
@@ -912,71 +1073,82 @@
     "4fa73a687bbe2346d830dd086967ba079a4f19eccbc77bbdaae1a263b954fec0"
    ],
    "hints": [
-    "Torn paper only fits one way: each scrap’s bottom edge matches the top edge of the next. The odd scrap is from a different sheet. Look at the paper.",
-    "Set aside the scrap on different paper. The first scrap has a clean top edge, and the last has a clean bottom.",
-    "Order: “Thursday — 7:30 pm”, “Larkmoor pit…”, “Meeting the one person…”, “where the paper truly…”, “If I’m right…”."
+    "Read both possible endings to the unfinished sentence. Would the words alone let you choose?",
+    "Look for the two clean edges and compare the paper itself.",
+    "Keep the five strips on the same stock. Use the top and bottom edges as bookends, then keep the two halves of the sentence together."
    ],
    "reveal": {
-    "answer": "Thursday 7:30 pm at the Larkmoor pit",
-    "why": "The page starts with the clean-topped scrap and ends with the clean-bottomed one, and each torn edge matches the next. The grocery scrap is on different paper, from another page. (The edges put the pit line second; if you placed it after the meeting lines instead, the page says the same thing, so that counts too.) Restored: “Thursday — 7:30 pm. Larkmoor pit, by the north ledge. Meeting the one person who knows where the paper truly came from. If I’m right, the letter dies tonight.” Helen didn’t go to the pit by chance. She went to meet someone."
+    "answer": "Thursday at 7:30 pm • Larkmoor pit",
+    "why": "The unbroken top and bottom edges frame the note. The yellow strip also completes the sentence, but comes from another sheet. The torn edges put the place under the time. Placing it after the sentence gives the same appointment and is accepted too. The sheet Helen means is the one she was examining."
    },
    "grants": [
     "E12"
    ],
-   "story": "Thursday, 7:30. The night she died. Helen didn’t wander onto that ledge. She went to the pit to meet someone, and she expected the letter to die that night. Instead, it was Helen who didn’t come home.",
+   "story": "You read the time twice. That Thursday was the night Helen died.",
+   "talk": "Read both possible versions aloud. Which detail could settle it without guessing what Helen meant?",
    "near": {}
   },
   "P5": {
    "chapter": "C3",
-   "title": "Where the photographer stood",
-   "objective": "Helen recognized the words on her last page. When were they really written?",
+   "title": "The viewing plate",
+   "objective": "Read the four-letter word on Helen’s plate.",
    "evidence": [
-    "E13",
-    "E02"
+    "E13"
    ],
-   "onSite": "Find the Ohio Historical Marker at the north end of Coe Lake Park. Read both sides. One side tells you where to stand.",
+   "onSite": "Find the historical marker at the north end of the park. Read both faces. From the public path, imagine lining the old photograph up with the street it names. Use the caption for direction, even if today’s view has changed.",
    "fallback": [
     "E14"
    ],
    "input": {
     "type": "text",
-    "label": "Year the words were written",
-    "inputmode": "numeric",
-    "placeholder": "e.g. 1900"
+    "label": "Word from the plate",
+    "grid": [
+     "QSUV",
+     "WJPM",
+     "NFRK",
+     "CDAY",
+     "LBGO",
+     "VTNE",
+     "YRSH",
+     "HPDZ",
+     "KIXC",
+     "AERL"
+    ],
+    "placeholder": "Four letters"
    },
    "answers": [
-    "9b529828aa0cad1ee3f0dcba4b56f4a7249afa7274909c91e150cea57a3e3300",
-    "ad4e9d59aa66bf02dcb626fd1365a31cce282b0428bf9499901ab329b64ae4fc"
+    "6077441db6ccc62e6794f8e5d6077c0bd8b114d136a529468851db6cb1f39558",
+    "6204a527ff05d2a595b2afb88f025bad6fe3cba53cba7ec619d6235010f8700a"
    ],
    "near": {
-    "a4e4573dfe70e6fbab424a530e665b1c0e2ca4451d6268603da015ac02a22f8f": "That’s the date the letter claims. When were these words really written?",
-    "a8dfa58fa2524abcfa260a18198d20b8f293acfbda7d585cf8cb6d5160d84ec1": "That’s when the marker went up. Whose words is it quoting, and from when?",
-    "961066fe5dca4490cca1a3a8fd5f8ffe41641deb3ddb26024b7692059797a3e8": "Right author. Now the year she wrote them.",
-    "bed26fa01bcd5a9eb89267f6bc0f9c606a299419d75cc4aba18a6cb6205856ee": "Right author. Now the year she wrote them.",
-    "e1b12c706c403222f01c7184f6bf4c29f66eee16aec532bfb4b6e874ebeedce2": "Right author. Now the year she wrote them."
+    "ad4e9d59aa66bf02dcb626fd1365a31cce282b0428bf9499901ab329b64ae4fc": "You have the rows. Use the direction to choose the columns."
    },
    "hints": [
-    "The paragraph on Helen’s last page is quoted, with credit, on one side of the marker.",
-    "Side B quotes a Baldwin University student and gives her essay’s title and year.",
-    "Anna M. Nokes, “The Big Quarry,” 1895. Now look at the last line of the Promenade Letter."
+    "Find the words on Helen’s page in the text beside the old photograph. Look for a credit and a direction.",
+    "The photograph’s view tells you where to begin. The quotation’s credit gives the four rows.",
+    "Use the first digit as a row and the camera’s direction as a column. Move a quarter turn clockwise for each new digit. Read the four intersections."
    ],
    "reveal": {
-    "answer": "1895",
-    "why": "Side B of marker 16-18 quotes Anna M. Nokes’s 1895 essay “The Big Quarry.” Her passage ends “…nothing but a quiet, blue body of water, glimmering in the sunlight.” The Promenade Letter, dated 1849, ends with those same words. A letter can’t quote an essay written 46 years later. And in 1849 the quarries were booming, not flooded. Standing there, you can see why Helen wrote “where have I read this before?”"
+    "answer": "WIRE",
+    "why": "The caption looks north. The passage is from Anna M. Nokes’s 1895 essay. Reading clockwise gives row 1 north (W), 8 east (I), 9 south (R) and 5 west (E). This is Helen’s own overlay, not a code on the actual marker."
    },
-   "grants": [],
-   "story": "Helen stood here, read these words in bronze, and knew. The letter isn’t what it claims to be. But one borrowed line could be a coincidence. Two would be a method."
+   "grants": [
+    "E21"
+   ],
+   "story": "You tilt the catalogue photograph. Faint vertical stripes run through the sheet, as if something had been ruled on the paper and rubbed out.",
+   "talk": "One of you read out the details from the photograph and its credit. Let the other work the plate."
   },
   "P6": {
    "chapter": "C3",
    "title": "Two summers past",
-   "objective": "Check each line of the Promenade Letter. Which lines are contradicted by the markers, and which aren’t?",
+   "objective": "Test the five lines against June 1849. Separate a suspicious resemblance from a contradiction.",
    "evidence": [
     "E02",
     "E15",
-    "E14"
+    "E14",
+    "E21"
    ],
-   "onSite": "Walk north from this marker, cross E. Bridge Street with care, and continue up Seminary Street to the next corner, Church Street (about 650 feet). The marker stands on the northwest corner. Read it, and remember that the letter claims 1849.",
+   "onSite": "From the first marker, go north across E. Bridge Street and up Seminary Street to Church Street, about 650 feet in total. Use a safe crossing. Find the marker on the northwest corner. Compare the histories of the congregation and its building. Use the backup if needed.",
    "fallback": [
     "E16",
     "E14"
@@ -985,12 +1157,16 @@
     "type": "classify",
     "options": [
      {
-      "id": "x",
-      "label": "Contradicted"
+      "id": "ok",
+      "label": "Clear"
      },
      {
-      "id": "ok",
-      "label": "Not contradicted"
+      "id": "echo",
+      "label": "Echo"
+     },
+     {
+      "id": "x",
+      "label": "Ruled out"
      }
     ],
     "items": [
@@ -1008,42 +1184,45 @@
      },
      {
       "id": "d",
-      "x": "“…the Congregational church… their meeting-house spire, a full hundred feet above the square.”"
+      "x": "“Berea’s First Congregational church draws a crowd beneath its spire, a full hundred feet above the square.”"
      },
      {
       "id": "e",
       "x": "“…nothing but a quiet, blue body of water, glimmering in the sunlight.”"
      }
-    ]
+    ],
+    "guide": "Clear — nothing here rules it out. Echo — ten or more words in a row match a later quotation, but coincidence or copying in either direction is possible. Ruled out — the timeline makes it impossible."
    },
    "answers": [
-    "d5ef45608341311b755597e2fb058dab88241c404d39e2f25d1663ca85aea36f"
+    "06519e48593b54ee36b9264fb18b564e38a31fc5404bf8a3e04b472f82130ce3"
    ],
    "near": {
-    "2c641dcfbe118edc7298bd5702767c835e16e83bdf55fe18bed2e4510af85c4c": "You’ve caught one. Another line borrows words written long after 1849.",
-    "b3e58d3e07901ea30b2bf70517c3bc5ce38172f0db7cce4469b5c00662df1338": "You’ve caught one. Now hold the church line up against the corner marker’s dates.",
-    "d62eaa8cc39ec82398cd360feaa9e91777efa951df9e35a082071eec0fec6891": "Close. The pump: the marker gives only the year it was taken away. Does anything rule it out in 1849?",
-    "77d204e3b11ba4106d8807eebb21653e0dd9298f752c8a1d89504ac30d576a3b": "Close. Count back two summers from June 1849.",
-    "138b43226fed9f195aaa24ec3c5d8ba6e757dcaec58c5335400e691bada50d1f": "Close. When did Berea’s grindstone trade begin?"
+    "d5ef45608341311b755597e2fb058dab88241c404d39e2f25d1663ca85aea36f": "A match in wording can be striking. Does the wording alone establish who wrote it first?",
+    "2c641dcfbe118edc7298bd5702767c835e16e83bdf55fe18bed2e4510af85c4c": "Compare the last dozen words of the letter with the first marker’s quotation.",
+    "fa12f61fffa4feaa7b2e307840ea005ae524b97f20c669584585737f311c9292": "Check both the congregation and the height of the spire against the second marker.",
+    "ace11012db76ac5a32b5de632828eba6f935fccbe5cc7d23ac49d022ac0f0565": "Does knowing when the pump was removed tell you when it was put in?",
+    "ccca564071e32fc7b508b4aab320b709204e17bb526c1e1d52b740eb28ffa8e0": "Count back two summers from June 1849.",
+    "ac1102ad5001768b4cbf8f27df32929a430201de42edc968831aef146c0cc63f": "When did Berea’s grindstone trade begin?"
    },
    "hints": [
-    "Judge every line against 1849. “Not contradicted” doesn’t mean proven; it means nothing on the markers rules it out.",
-    "The Triangle went to the people in 1847, which is two summers before 1849. Grindstones date to the 1830s and the quarries were thriving in the 1840s. The pump stood there until 1924, and its start date isn’t given. Now read the church marker’s dates.",
-    "Contradicted: the church (organized 1855; 100-foot spire added 1954) and the flooded quarry (Nokes, 1895). The other three aren’t contradicted."
+    "A missing start date leaves room for doubt. Look for something that couldn’t possibly be there yet.",
+    "Check the dates for the deed, congregation and building separately. Compare the writer’s language with the words you used for the plate.",
+    "For each line, ask two questions. Must a particular event already have happened? Could someone writing later have borrowed these words instead?"
    ],
    "reveal": {
-    "answer": "Contradicted: the church spire and the blue water",
-    "why": "Two summers before 1849 is 1847, the year the Triangle was deeded as a public promenade, so that fits. Grindstones (1830s) and thriving 1840s quarries fit. The marker says the pump stood on the southeast angle until 1924 and gives no start date, so nothing rules it out. But the First Congregational Church of Berea wasn’t organized until June 9, 1855, its sanctuary dates from 1869, and its 100-foot spire went up in 1954. And the blue-water line isn’t merely similar to Nokes: it repeats her 1895 words exactly. A letter from 1849 can’t quote a student writing 46 years later. The forger copied the true details carefully and gave themselves away with the two they couldn’t have known."
+    "answer": "Clear • Clear • Clear • Ruled out • Echo",
+    "why": "The deed dates to 1847, two summers earlier. Grindstones were made by the 1840s. The pump’s removal in 1924 tells us no start date. But the congregation began in 1855 and the hundred-foot spire went up in 1954. Neither could be there in 1849. The last twelve words match Nokes’s 1895 passage. A match alone cannot tell us who copied whom."
    },
    "grants": [
     "E17"
    ],
-   "story": "Two lines the real John Baldwin could never have written, set among three true ones copied with care. This wasn’t a careless fake. Someone patient made it, someone who had read this town’s markers closely. Helen was about to say so in writing."
+   "story": "Claire sends a photograph of Helen’s desk. A scrap of paper is taped to the lamp. “I’ve been testing the wrong half.”",
+   "talk": "Before checking, pick one line you disagree about. What would actually rule it out?"
   },
   "P7": {
    "chapter": "C4",
-   "title": "Thursday night",
-   "objective": "Using the records, who could have been at the pit when Helen died? Choose everyone it could have been.",
+   "title": "Borrowed time",
+   "objective": "Who could have reached the ledge during the examiner’s window? Select everyone still possible.",
    "evidence": [
     "E18",
     "E19",
@@ -1074,34 +1253,36 @@
     "a57195f01aa47b2fe5642365301513cde30c4aad420fb9d0d49dad2f755922f2"
    ],
    "near": {
-    "350c684a7e8b7360e24da2e16963080a378b62b9b392def65e9ed39772a40ead": "Not only her. Check every record against the window.",
-    "31ccaa09df6c9ad6b6bcf2cb9495dc27579519851dc3c4ae84e969f9e01ce65a": "Not only him. Check every record against the window.",
-    "11b0c13671781f943198dc6ee625faed8d2c05cb56dd2d352e2efe4990fd632b": "Check Dana’s badge-out time against the drive time."
+    "350c684a7e8b7360e24da2e16963080a378b62b9b392def65e9ed39772a40ead": "Would a late arrival still fit the examiner’s window?",
+    "31ccaa09df6c9ad6b6bcf2cb9495dc27579519851dc3c4ae84e969f9e01ce65a": "Which record gives you no location at all?",
+    "11b0c13671781f943198dc6ee625faed8d2c05cb56dd2d352e2efe4990fd632b": "If the clock is slow, was it earlier or later in the real world?"
    },
    "hints": [
-    "The window is 7:15–8:30 pm. For each person, find the earliest moment they could have stood on that ledge.",
-    "Owen landed at 10:10 pm. Dana was inside her downtown Cleveland building from 1:10 until 8:20 pm, and the pit is about a 35-minute drive from there.",
-    "Dana couldn’t arrive before about 8:55 pm, far too late even with a fast drive, and Owen was in the air. Victor (off air at 7:05, 15 minutes away) and Iris (no record) both had time."
+    "The appointment was a plan. The examiner gives a window. They answer different questions.",
+    "Correct the clocks before you add travel. A clock running slow shows an earlier time than the real one.",
+    "Work out the earliest possible arrival for each person. Compare it with the end of the window. A phone going quiet can’t place its owner anywhere."
    ],
    "reveal": {
     "answer": "Victor Hale and Iris Calloway",
-    "why": "Owen was on a plane until 10:10 pm. Dana was inside her Cleveland office building all afternoon and evening, with no exit logged until 8:20 pm. With a drive of about 35 minutes, she reaches the pit around 8:55, nearly half an hour after the latest time of death, a gap no fast drive could close. Victor’s livestream ended at 7:05 in Berea, 15 minutes away, so he could be there by about 7:20. Iris has no record at all, and her phone was off for the whole window. Both remain."
+    "why": "Victor’s fast clock shows 7:42 at 7:32. Add 15 minutes and he could arrive at 7:47. Dana’s slow clock shows 7:50 at 8:05. Add 35 and she cannot arrive before 8:40. Owen lands at 8:17 and needs 20 minutes, making 8:37. Both miss 8:30. There is no location record for Iris. Her phone alone can neither clear nor implicate her."
    },
    "grants": [
     "E20"
    ],
-   "story": "Two names left. One had $85,000 to lose. The other’s phone went dark for the whole evening. The records can’t choose between them. Helen’s own pages might."
+   "story": "Claire has a question. “What if she went to meet one person and someone else came along later?”",
+   "talk": "Take two records each. Explain your times to each other before checking."
   },
   "P8": {
    "chapter": "C4",
-   "title": "Who met Helen at the pit?",
-   "objective": "Name the person Helen went to the pit to meet.",
+   "title": "The name on the slip",
+   "objective": "Whom did Helen arrange to meet at Larkmoor?",
    "evidence": [
     "E12",
-    "E01",
+    "E24",
     "E05",
-    "E17",
-    "E20"
+    "E23",
+    "E20",
+    "E17"
    ],
    "input": {
     "type": "final",
@@ -1128,49 +1309,166 @@
     "c1e46d00a9ad1f8f68b8503eefe8141465b8ce2467f30929e43329fc2a19a866"
    ],
    "near": {
-    "84b8254c46b0fc5d62c7739febfa34724aff0782f2e0da018d99981d0abc83b2": "Victor had the most money at stake. But could he answer the question Helen went to the pit to ask? Check Claire’s letter and his bill of sale.",
-    "c1fced3b9995ec5ae178d7f82e2270a1e42dede47170ecfe8c51d10e1b73af24": "The records put Dana in Cleveland too late.",
-    "e3fddc37d0c1cef7882167c227f7cdaed26722089101d5d5113a8f3c4c25a701": "Owen was still in the air."
+    "84b8254c46b0fc5d62c7739febfa34724aff0782f2e0da018d99981d0abc83b2": "Check what the person at the counter did, and what Helen wrote.",
+    "c1fced3b9995ec5ae178d7f82e2270a1e42dede47170ecfe8c51d10e1b73af24": "Check the stock number against the match report.",
+    "e3fddc37d0c1cef7882167c227f7cdaed26722089101d5d5113a8f3c4c25a701": "Look for a slip for the matching half, then check Thursday’s window."
    },
    "hints": [
-    "Helen’s page tells you exactly who she was meeting: “the one person who knows where the paper truly came from.”",
-    "Claire’s letter says what Helen learned when she asked the dealer where the letter came from. Then read his bill of sale: who sold it to him, and who held the estate details?",
-    "Helen asked Victor where the letter came from, and he couldn’t tell her. His bill of sale shows he bought it from Iris, acting as agent, with the estate details “held by seller; not disclosed to buyer.” The one person who could answer Helen’s question was Iris."
+    "Go back to the appointment. What did Helen know about the person before she left?",
+    "Choose a counterfoil using both the stock number and the part of the sheet. The person paying needn’t be the person signing.",
+    "Match the collecting desk on that slip to the paper sale list in the original paperwork. Check that the name is consistent with Thursday’s records."
    ],
    "reveal": {
     "answer": "Iris Calloway",
-    "why": "Helen went to meet “the one person who knows where the paper truly came from.” She had already asked Victor, and Claire’s letter records that he couldn’t tell her. He had bought it through an agent, and his bill of sale says the estate details were “held by seller; not disclosed to buyer.” That seller was Iris, so she was the person who could answer Helen’s question. She also had the skill: as a conservator she handled real old paper and period ink, and her own note vouches that both are genuine, which they were. The words were the forgery, built from modern markers. Dana and Owen were too far away to be at the pit, and Victor didn’t have the answer Helen went there for."
+    "why": "Helen arranged to meet the signer for the missing upper half. You matched it to stock 64. Counterfoil 9 bills desk 14 but records collection by desk 41. The desk list in the original paperwork identifies 41 as Iris Calloway. Victor paid. Iris signed. She could also have reached the ledge. The records establish the appointment. What happened there is a separate question."
    },
-   "grants": []
+   "grants": [],
+   "story": "",
+   "talk": "Put the phone down for a moment. Each make your best case. What could change your mind?"
+  },
+  "P9": {
+   "grants": [
+    "E23"
+   ],
+   "title": "Held to the light",
+   "objective": "Find the matching upper half of the letter. Check both the tear and the paper.",
+   "hints": [
+    "Look at Helen’s instructions before comparing prints. Which face of each piece is visible?",
+    "The number on the print stays the same when you flip it. The left and right ends of its edge change places.",
+    "Look for a continuous seam first. If two candidates fit, trace the middle pale line through the join. Use the measurements if the marks are hard to see."
+   ],
+   "reveal": {
+    "answer": "Stock 64",
+    "why": "The upper prints show the back. Flip them left to right. Both 61 and 64 then match the tear at heights 1, 3, 2, 0. Only 64 also carries all three lines at 2, 5 and 8. Stock 61 puts the middle line at 6, stock 46 misses the tear, and 16 fits only when facing the wrong way."
+   },
+   "story": "The matching piece looks blank. Helen put a pencil ring around its number, so hard that the point broke through.",
+   "input": {
+    "type": "light",
+    "options": [
+     {
+      "id": "a",
+      "label": "Stock 16",
+      "edge": [
+       1,
+       3,
+       2,
+       0
+      ],
+      "wire": [
+       2,
+       5,
+       8
+      ]
+     },
+     {
+      "id": "b",
+      "label": "Stock 61",
+      "edge": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "wire": [
+       4,
+       6,
+       10
+      ]
+     },
+     {
+      "id": "c",
+      "label": "Stock 64",
+      "edge": [
+       0,
+       2,
+       3,
+       1
+      ],
+      "wire": [
+       4,
+       7,
+       10
+      ]
+     },
+     {
+      "id": "d",
+      "label": "Stock 46",
+      "edge": [
+       0,
+       3,
+       2,
+       1
+      ],
+      "wire": [
+       4,
+       7,
+       10
+      ]
+     }
+    ],
+    "lower": {
+     "edge": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "wire": [
+      2,
+      5,
+      8
+     ]
+    }
+   },
+   "answers": [
+    "28016212f120b11c3de358c2a0b6750b9f79579037d90517e1f78c1127e339d9"
+   ],
+   "evidence": [
+    "E22",
+    "E21",
+    "E12"
+   ],
+   "near": {
+    "3beb0917ac6c44861b2d6ef2da0adf20bccde756cea901e9d5dfa595618b31c8": "Which side of that print are you seeing?",
+    "12c6db54411f7ec5746671418b4bc44eb9b3748b7f56289880ede89020173ee8": "Check the middle line beneath the tear.",
+    "a1bd1badd8df45871ebc1bf1ef739f1a7f9cdc320ff7c8ef2f1e432e081ad8c2": "Look at the middle two heights along the torn edge."
+   },
+   "chapter": "C4"
   }
  },
  "ending": {
-  "headline": "Case closed: Iris Calloway",
+  "headline": "The blank side",
   "short": [
-   "Claire took your findings to the county prosecutor the next morning: two impossible lines, a restored page and a bill of sale.",
-   "Investigators searched Calloway Paper Conservation that week. In a back drawer was a ruined 1840s ledger with one leaf cut cleanly out, the same rag paper as Lot 112. Iris had written the letter on that leaf in period ink, copying phrases she had read on Berea’s historical markers. When Helen asked to see the estate trunk the letter supposedly came from, Iris chose the place: an old quarry, at night. Lot 112 has been withdrawn, and Helen’s death is being investigated again.",
-   "The stone remembered."
+   "Claire calls the following Saturday. “They found it. The blank.”",
+   "Iris had kept it in a book of samples. The torn edges fit. Under a raking light, five impressions showed up on the blank. Someone had used it as a pad while practicing John Baldwin’s signature.",
+   "Iris turned over her drafts. She’d sold Victor the letter. When Helen refused her money, she agreed to meet her at Larkmoor. “She showed me how the edges fit,” Iris told the detectives. “I went for the photograph. I pushed her.”",
+   "The sale is cancelled. The case has been reopened.",
+   "A week later there’s a crossword at the end of the bar. Two pens. Both ink."
   ],
   "full": [
    {
-    "head": "The forgery",
-    "x": "The paper and ink were genuinely old, which is why the conservation note was honest and the letter looked right. The words were new. Three of the letter’s details are real Berea history copied from markers: the 1847 promenade deed, the grindstones and the town pump. Two are impossible in 1849. The Congregational church wasn’t organized until 1855, and its 100-foot spire dates from 1954. The “quiet, blue body of water” is Anna M. Nokes describing the flooded Big Quarry in 1895."
+    "head": "The four prints",
+    "x": "Helen hid her route in a message keyed to the name that lost Berea’s coin toss. The print order put the falls third. Her sketch led to the fold hiding the appointment. The fourth print took you to the old quarry."
    },
    {
-    "head": "The meeting",
-    "x": "Helen’s torn page shows she went to the Larkmoor pit to meet “the one person who knows where the paper truly came from.” She wasn’t there by accident."
+    "head": "The lie in the letter",
+    "x": "The letter is dated 1849. It describes a spire added in 1954. The same text echoes a passage from 1895, but the spire alone settles the question. Iris copied phrases from the local markers to make her writing sound old. The deed, grindstones and pump helped sell the illusion."
    },
    {
-    "head": "Opportunity",
-    "x": "The examiner’s window is 7:15–8:30 pm. Owen was in the air. Dana was inside her Cleveland building until 8:20 and couldn’t arrive before about 8:55. Victor and Iris both could have been there."
+    "head": "The blank",
+    "x": "The camera looked north. Rows 1, 8, 9 and 5, read clockwise, gave WIRE. The wire lines and tear identify stock 64. Helen wanted the blank piece because it would connect a supposedly intact old letter to a recent paper sale."
    },
    {
-    "head": "Knowledge",
-    "x": "Helen had already asked Victor where the letter came from, and he couldn’t tell her. He bought it for $4,000 from Iris, acting as agent, and the estate details were withheld from him. He stood to lose $85,000, which made him look guilty, but he couldn’t answer the question Helen went to the pit to ask. Only Iris could, so Iris was the person Helen went to meet. The ledger found in her studio afterward tied her to the forgery itself."
+    "head": "The appointment",
+    "x": "Victor could reach the ledge at 7:47 pm. Nothing places Iris elsewhere. Both had opportunity at some point in the window. Dana and Owen could arrive no earlier than 8:40 and 8:37 respectively. Helen arranged to meet the signer for the missing upper half. You matched it to stock 64. Counterfoil 9 bills desk 14 but records collection by desk 41. The desk list in the original paperwork identifies 41 as Iris Calloway. Victor paid. Iris signed. She could also have reached the ledge. The records establish the appointment. What happened there is a separate question."
+   },
+   {
+    "head": "What came later",
+    "x": "Your evidence identified the person Helen intended to meet. The recovery of the blank, the practice impressions and Iris’s admission came afterward. You didn’t need to guess any of that."
    },
    {
     "head": "Fact and fiction",
-    "x": "Everything about the people, the auction house, the Larkmoor pit and Lot 112 is invented. The marker texts, the coin toss and the geology of the falls are real, quoted from the Ohio History Connection, the City of Berea and Cleveland Metroparks."
+    "x": "Berea’s places and historical source texts are real. The investigation, the modern characters, Larkmoor, the auction, the letter attributed to Baldwin and Helen’s tools and records are invented."
    }
   ]
  }

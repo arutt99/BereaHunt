@@ -8,7 +8,7 @@ const path = require('path');
 const assert = require('assert');
 
 const ROOT = path.resolve(__dirname, '..');
-const source = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/development-spoilers/v2/case-source.json'), 'utf8'));
+const source = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/development-spoilers/v3/case-source.json'), 'utf8'));
 const shots = process.argv[2];
 const PORT = 8000 + Math.floor(Math.random() * 900);
 const BASE = process.env.BASE_URL || `http://localhost:${PORT}/`;
@@ -24,18 +24,30 @@ async function solve(page, pid, { wrongFirst = false } = {}) {
         await page.getByText('Close. Helen said one word.').waitFor();
       }
       await page.fill(`#in-${pid}`, answer);
-      assert.match(await page.locator('.decoded').innerText(), /THE LETTER IS A LIE/);
+      assert.match(await page.locator('.decoded').innerText(), /THE STONE REMEMBERS/);
       await check(); break;
     case 'text':
-      if (wrongFirst) { await page.fill(`#in-${pid}`, '1849'); await check(); await page.getByText('That’s the date the letter claims').waitFor(); }
-      await page.fill(`#in-${pid}`, answer); await check(); break;
+      if (wrongFirst) { await page.fill(`#in-${pid}`, '1895'); await check(); await page.getByText('You have the rows').waitFor(); }
+      await page.fill(`#in-${pid}`, '');
+      for (const [i,n] of [...'1895'].entries()) await page.locator('.cell').nth(Number(n)*4+i).click();
+      assert.equal((await page.locator('.field').inputValue()).toLowerCase(),answer);
+      await check(); break;
+    case 'light':
+      if (wrongFirst) {
+        await page.locator('.stock').first().click(); await check();
+        await page.locator('.feedback.miss').waitFor();
+      }
+      await page.locator('.stock[data-id="' + answer + '"]').click();
+      await page.getByText('Flip upper print').click();
+      await page.getByText('Read exact measurements').click();
+      await check(); break;
     case 'choice': {
       const label = p.input.options.find(o => o.id === answer).label;
       if (wrongFirst) { await page.locator('.choice', { hasText: p.input.options.find(o => o.id !== answer).label }).click(); await check(); await page.locator('.feedback.miss').waitFor(); }
       await page.locator('.choice', { hasText: label }).click(); await check(); break;
     }
     case 'multi':
-      if (wrongFirst) { await page.locator('.choice', { hasText: 'Iris Calloway' }).click(); await check(); await page.getByText('Not only her').waitFor(); await page.locator('.choice', { hasText: 'Iris Calloway' }).click(); }
+      if (wrongFirst) { await page.locator('.choice', { hasText: 'Iris Calloway' }).click(); await check(); await page.getByText('Would a late arrival').waitFor(); await page.locator('.choice', { hasText: 'Iris Calloway' }).click(); }
       for (const id of answer.split(',')) await page.locator('.choice', { hasText: p.input.options.find(o => o.id === id).label }).click();
       await check(); break;
     case 'final': {
@@ -68,21 +80,25 @@ async function solve(page, pid, { wrongFirst = false } = {}) {
 (async () => {
   const server = process.env.BASE_URL ? null : spawn('python3', ['-m', 'http.server', String(PORT), '--directory', path.join(ROOT, 'site')], { stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 800));
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROME_PATH ? {executablePath: process.env.CHROME_PATH} : {});
   const errors = [];
   try {
-    for (const scheme of ['light', 'dark']) {
-      const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, colorScheme: scheme });
+    for (const [scheme, mode, width, height] of [['light','solve',390,844], ['dark','backup',375,667], ['light','assisted',320,568]]) {
+      const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, colorScheme: scheme, viewport: {width, height}, reducedMotion: mode === 'backup' ? 'reduce' : 'no-preference' });
       const page = await ctx.newPage();
+      page.setDefaultTimeout(10000);
       page.on('pageerror', e => errors.push(`${scheme}: ${e.message}`));
       page.on('console', m => { if (m.type() === 'error') errors.push(`${scheme}: ${m.text()}`); });
-      const snap = async name => { if (shots) await page.screenshot({ path: path.join(shots, `${scheme}-${name}.png`), fullPage: true }); };
+      const snap = async name => { if (shots) await page.screenshot({ path: path.join(shots, `${mode}-${name}.png`), fullPage: true }); };
       await page.goto(BASE);
       await page.getByRole('button', { name: 'Open the case' }).waitFor();
       // offline download in the browser context
       await page.getByRole('button', { name: 'Download for offline play' }).click();
       await page.getByRole('heading', { name: 'Ready offline', exact: true }).waitFor({ timeout: 30000 });
       await snap('00-prep');
+      await ctx.setOffline(true);
+      await page.reload();
+      await page.getByRole('heading', {name:'Ready offline',exact:true}).waitFor();
       await page.getByRole('button', { name: 'Open the case' }).click();
       const order = source.chapters.flatMap(c => c.puzzles);
       let n = 0;
@@ -98,21 +114,42 @@ async function solve(page, pid, { wrongFirst = false } = {}) {
           for (const later of order.slice(n)) assert(!text.includes(source.puzzles[later].title), `${pid} shows later puzzle ${later}`);
           assert(!text.includes(source.ending.headline), `${pid} shows the ending`);
           await snap(`p${n}-${pid}`);
-          if (pid === 'P3') { // backup reference path
-            await page.getByRole('button', { name: 'Can’t access this clue' }).click();
-            await page.locator('#ev-E10[open]').waitFor();
+          const puzzle = source.puzzles[pid];
+          const fits = async () => {
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1), mode+' overflow '+n);
+          };
+          await fits();
+          if (mode !== 'solve' && puzzle.fallback) {
+            await page.getByRole('button', {name:'Can’t access this clue'}).click();
+            for (const id of puzzle.fallback) await page.locator('#ev-'+id+'[open]').waitFor();
+            await fits();
           }
-          if (pid === 'P4') { // reveal path
-            await page.getByRole('button', { name: 'Show hint 1 of 3' }).click();
-            await page.getByText('Hint 1').waitFor();
-            await page.getByRole('button', { name: 'Reveal answer…' }).click();
-            await page.getByRole('button', { name: 'Reveal', exact: true }).click();
+          if (mode === 'solve') {
+            await page.getByRole('button',{name:'Compare',exact:true}).click();
+            assert.equal(await page.locator('.pane').count(),2);
+            await page.getByRole('button',{name:'Done',exact:true}).click();
+          }
+          if (mode === 'assisted') {
+            for (let k=1;k<=3;k++) await page.getByRole('button',{name:'Show hint '+k+' of 3'}).click();
+            await page.reload();
+            await page.locator('.hint').nth(2).waitFor();
+            await page.getByRole('button',{name:'Reveal answer…'}).click();
+            await page.getByRole('button',{name:'Keep trying'}).click();
+            await page.getByRole('button',{name:'Reveal answer…'}).click();
+            await page.getByRole('button',{name:'Reveal',exact:true}).click();
             await page.locator('.solved.revealed').waitFor();
           } else {
-            await solve(page, pid, { wrongFirst: scheme === 'light' });
+            await solve(page, pid, { wrongFirst: mode === 'backup' });
           }
+          await page.waitForTimeout(150);
+          const visible = await page.evaluate(() => {
+            const r = s => document.querySelector(s).getBoundingClientRect();
+            return [r('.answer').top,r('.objective').bottom,r('#tabs').top];
+          });
+          assert(visible[0] >= visible[1]-1 && visible[0] < visible[2], 'result hidden '+n+' '+JSON.stringify(visible));
+          await fits();
           await snap(`p${n}-${pid}-done`);
-          if (pid === 'P5') { // persistence across reload
+          if (mode === 'solve') {
             await page.reload();
             await page.locator('.solved .stamp').waitFor();
           }
@@ -125,6 +162,13 @@ async function solve(page, pid, { wrongFirst = false } = {}) {
       await page.getByRole('button', { name: 'File', exact: true }).click();
       await page.getByRole('heading', { name: 'Case file' }).waitFor();
       await snap('98-file');
+      await page.getByRole('tab',{name:'Findings'}).click();
+      assert.equal(await page.locator('.findings details').count(),n);
+      await page.locator('.findings summary').first().click();
+      await page.getByRole('tab',{name:'Places'}).click();
+      assert.equal(await page.locator('.map').count(),source.chapters.filter(c=>c.location).length);
+      await page.getByRole('tab',{name:'People'}).click();
+      assert.equal(await page.locator('.person').count(),source.cast.length);
       // restart
       await page.getByRole('button', { name: 'Setup', exact: true }).click();
       await page.getByText('Restart', { exact: true }).click();
@@ -137,7 +181,7 @@ async function solve(page, pid, { wrongFirst = false } = {}) {
       await page.getByRole('button', { name: 'Open the case' }).waitFor();
       await page.getByRole('heading', { name: 'Ready offline', exact: true }).waitFor({ timeout: 30000 });
       await ctx.close();
-      console.log(`PASS ${scheme}: ${n} puzzles, ending, file, restart, offline relaunch`);
+      console.log(`PASS ${mode} ${scheme}: ${n} puzzles, ending, file, restart, offline relaunch`);
     }
     assert.deepStrictEqual(errors, [], 'browser errors');
   } finally {

@@ -80,9 +80,12 @@ function jump(selector) {
   target.focus({ preventScroll: true });
   const align = () => {
     if (!target.isConnected) return;
-    const head = document.querySelector('.masthead').offsetHeight;
-    const dock = main.querySelector('.objective')?.offsetHeight || 0;
-    window.scrollBy(0, target.getBoundingClientRect().top - head - dock - 14);
+    const head = document.querySelector('.masthead');
+    const dock = main.querySelector('.objective');
+    const inset = dock && getComputedStyle(dock).position === 'sticky'
+      ? parseFloat(getComputedStyle(dock).top) + dock.offsetHeight
+      : getComputedStyle(head).position === 'sticky' ? head.offsetHeight : 0;
+    window.scrollBy(0, target.getBoundingClientRect().top - inset - 14);
   };
   align();
   // Account for the keyboard retracting, or fonts finishing their first load.
@@ -220,18 +223,98 @@ function keywordInput(pid, p) {
   };
 }
 
+// Helen's transparent plate. A tap copies one letter. The investigators
+// choose the starting column and direction, or type the reading themselves.
+function plate(grid, field) {
+  const board = h('div', { class: 'plate' }, ['#', 'N', 'E', 'S', 'W'].map(x => h('span', {}, x)));
+  const set = v => {
+    field.value = v;
+    field.dispatchEvent(new Event('input'));
+  };
+  for (const [digit, row] of grid.entries()) {
+    board.append(h('span', {}, digit));
+    [...row].forEach((letter, n) => {
+      const column = ['North','East','South','West'][n];
+      const cell = btn(letter, () => {
+        if (field.value.length < 4) set(field.value + letter);
+      }, 'cell', { 'aria-label': digit + ' ' + column + ' ' + letter });
+      board.append(cell);
+    });
+  }
+  const reading = h('output', { class: 'reading' });
+  function show() { reading.textContent = field.value.toUpperCase().padEnd(4, '·'); }
+  show();
+  field.addEventListener('input', show);
+  return h('div', { class: 'plate-frame' },
+    h('p', {class:'help'}, 'Tap four letters here or type below. The compass runs clockwise from north across the top.'),
+    board, h('div', { class: 'plate-foot' }, reading, btn('Undo', () => set(field.value.slice(0,-1)), 'btn ghost small')));
+}
+
+// A contact print is 12 units wide. Reflection changes both physical features.
+// Both the visual and the accessible ruler use the same coordinates.
+function lightInput(pid, p) {
+  const d = draft(pid, { sel: [], flipped: false });
+  const choices = h('div', { class: 'stocks' });
+  const surface = h('div', { class: 'light-table' });
+  const ruler = h('div', { class: 'measurements', 'aria-live': 'polite' });
+  const flip = btn('Flip upper print', () => { d.flipped = !d.flipped; paint(); save(); }, 'btn ghost', { disabled:true });
+  const caption = h('p', { class:'light-caption' });
+  const renderHalf = (half, top) => {
+    const seam = half.edge.map((v,i) => [30 + 100*i, 111 - v*11]);
+    const points = [[0, seam[0][1]], ...seam, [360, seam[3][1]]];
+    const y = top ? 0 : 220;
+    const outline = 'M0 ' + y + ' L' + points.map(x => x.join(' ')).join(' L') + ' L360 ' + y + ' Z';
+    const id = top ? 'upper' : 'lower';
+    const title = top ? (d.flipped ? 'FRONT' : 'BACK') : 'LOT 112';
+    return `<g transform="translate(0 ${top ? 0 : 15})">
+      <clipPath id="${id}"><path d="${outline}"/></clipPath>
+      <path fill="${top ? '#f2d999' : '#efd398'}" stroke="#82643c" d="${outline}"/>
+      <g clip-path="url(#${id})">
+      ${Array.from({length:45}, (_,i) => `<path stroke="#876131" opacity=".12" d="M0 ${5*i} h360"/>`).join('')}
+      ${half.wire.map(x => `<path stroke="#fff9cc" stroke-width="6" d="M${x*30} 0 v220"/>`).join('')}
+      <text fill="#574022" x="180" y="${top ? 32 : 199}" font-size="15" text-anchor="middle" letter-spacing="4">${title}</text>
+      </g></g>`;
+  };
+  function paint() {
+    const active = p.input.options.find(o => o.id === d.sel[0]);
+    flip.disabled = !active;
+    flip.setAttribute('aria-pressed', String(d.flipped));
+    for (const b of choices.children) b.setAttribute('aria-pressed', String(b.dataset.id === active?.id));
+    const top = active && d.flipped ? {edge: [...active.edge].reverse(), wire: active.wire.map(x => 12-x).reverse()} : active;
+    const lower = p.input.lower;
+    caption.textContent = active ? active.label + (d.flipped ? ' · front' : ' · back') : 'Choose an upper print';
+    surface.replaceChildren(svg(`<svg viewBox="0 0 360 235" aria-hidden="true">
+      ${top ? renderHalf(top,true) : ''}${renderHalf(lower,false)}</svg>`));
+    const describe = (label, a) => h('p', {}, h('strong', {}, label), ' · Tear ' + a.edge.join(' / ') + ' · Lines ' + a.wire.join(' / '));
+    ruler.replaceChildren(h('p', {}, 'Read from left to right. Compare four edge heights, then the positions of three lines on a 12-unit ruler.'),
+      ...(top ? [describe(caption.textContent,top)] : []), describe('Lot 112', lower));
+  }
+  for (const opt of p.input.options) choices.append(btn(opt.label, () => {
+    d.sel = [opt.id]; paint(); save();
+  }, 'btn stock', { 'data-id': opt.id }));
+  paint();
+  return { node: h('div', { class:'tool' }, choices, caption, surface,
+    h('div', { class:'flip-line' }, flip), h('p', { class:'help' }, 'The gap keeps both edges visible. Switch prints to compare. The selected stock is your answer.'),
+    h('details', {class:'why'}, h('summary', {}, 'Read exact measurements'), ruler)),
+    value: () => d.sel[0] || '' };
+}
+
 function textInput(pid, p) {
   const d = draft(pid, { v: '' });
   const input = h('input', { id: `in-${pid}`, class: 'field', autocomplete: 'off', inputmode: p.input.inputmode || 'text', placeholder: p.input.placeholder || '', value: d.v, oninput: e => { d.v = e.target.value; save(); }, onkeydown: e => { if (e.key === 'Enter') submit(pid); } });
-  return { node: h('div', { class: 'tool' }, h('label', { for: `in-${pid}`, class: 'label' }, p.input.label || 'Answer'), input), value: () => d.v };
+  return { node: h('div', { class: 'tool' }, p.input.grid && plate(p.input.grid,input), h('label', { for: `in-${pid}`, class: 'label' }, p.input.label || 'Answer'), input), value: () => d.v };
 }
 
 function choiceInput(pid, p, multi = false) {
   const d = draft(pid, { sel: [] });
   const wrap = h('div', { class: 'choices', role: multi ? 'group' : 'radiogroup', 'aria-label': p.objective });
-  const paint = () => wrap.querySelectorAll('button').forEach(b => { const on = d.sel.includes(b.dataset.id); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  const paint = () => wrap.querySelectorAll('button').forEach(b => {
+    const on = d.sel.includes(b.dataset.id);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-checked', String(on));
+  });
   for (const o of p.input.options) {
-    wrap.append(h('button', { type: 'button', class: 'choice', 'data-id': o.id, onclick: () => {
+    wrap.append(h('button', { type: 'button', class: 'choice', role: multi ? 'checkbox' : 'radio', 'data-id': o.id, onclick: () => {
       if (multi) d.sel = d.sel.includes(o.id) ? d.sel.filter(x => x !== o.id) : [...d.sel, o.id];
       else d.sel = [o.id];
       paint(); save();
@@ -245,25 +328,25 @@ function sequenceInput(pid, p, strips = false) {
   const items = p.input.items;
   const need = p.input.use || items.length;
   const d = draft(pid, { seq: [] });
-  const wrap = h('div', { class: `tool tool-seq${strips ? ' strips' : ''}` });
+  const wrap = h('div', { class: `tool tool-seq${strips ? ' strips' : ''}${p.input.layout === 'prints' ? ' prints' : ''}` });
   const render = () => {
     const placed = h('ol', { class: 'slots', 'aria-label': 'Your order' });
     for (let i = 0; i < need; i++) {
       const id = d.seq[i];
       const it = items.find(x => x.id === id);
-      placed.append(h('li', { class: `slot${it ? ' filled' : ''}` }, it ? (strips ? stripNode(it, () => { d.seq.splice(i, 1); render(); save(); }) : btn([h('span', { class: 'n' }, i + 1), it.x], () => { d.seq.splice(i, 1); render(); save(); }, 'card-btn placed', { 'aria-label': `Remove step ${i + 1}: ${it.x}` })) : h('span', { class: 'empty' }, `${strips ? 'Scrap' : 'Step'} ${i + 1}`)));
+      placed.append(h('li', { class: `slot${it ? ' filled' : ''}` }, it ? (strips ? stripNode(it, () => { d.seq.splice(i, 1); render(); save(); }) : btn([h('span', { class: 'n' }, i + 1), it.x], () => { d.seq.splice(i, 1); render(); save(); }, 'card-btn placed', { 'aria-label': `Remove step ${i + 1}: ${it.x}` })) : h('span', { class: 'empty' }, `${strips ? 'Scrap' : p.input.noun || 'Step'} ${i + 1}`)));
     }
     const pool = h('div', { class: 'pool', 'aria-label': 'Unplaced' });
     for (const it of items) if (!d.seq.includes(it.id)) pool.append(strips ? stripNode(it, () => { if (d.seq.length < need) { d.seq.push(it.id); render(); save(); } }) : btn(it.x, () => { if (d.seq.length < need) { d.seq.push(it.id); render(); save(); } }, 'card-btn'));
     wrap.replaceChildren(...[
-      h('p', { class: 'help' }, strips ? `Tap scraps to lay them down from top to bottom (${need} of ${items.length}). Tap a placed scrap to take it back.` : 'Tap the cards in order. Tap a placed card to take it back.'),
+      h('p', { class: 'help' }, strips ? `Tap scraps to lay them down from top to bottom (${need} of ${items.length}). Tap a placed scrap to take it back.` : `Tap ${need} cards in order. Tap a placed card to take it back.`),
       placed,
-      pool.childNodes.length ? h('div', {}, h('p', { class: 'label' }, strips ? 'Loose scraps' : 'Cards'), pool) : null,
+      pool.childNodes.length ? h('div', {}, h('p', { class: 'label' }, strips ? 'Loose scraps' : p.input.layout === 'prints' ? 'Unfiled prints' : 'Cards'), pool) : null,
       d.seq.length ? btn('Clear', () => { d.seq = []; render(); save(); }, 'btn ghost small') : null,
     ].filter(Boolean));
   };
   render();
-  return { node: wrap, value: () => d.seq.join(',') };
+  return { node: wrap, value: () => d.seq.length === need ? d.seq.join(',') : '' };
 }
 function edge(profile, side) {
   if (!profile) return side === 'top' ? '0% 0px, 100% 0px' : '100% 100%, 0% 100%';
@@ -286,11 +369,13 @@ function classifyInput(pid, p) {
       h('div', { class: 'seg', role: 'radiogroup', 'aria-label': `Line ${it.id.toUpperCase()}` }, ...p.input.options.map(o => h('button', { type: 'button', role: 'radio', 'aria-checked': String(d.pick[it.id] === o.id), class: `seg-btn${d.pick[it.id] === o.id ? ' on' : ''} seg-${o.id}`, onclick: () => { d.pick[it.id] = o.id; render(); save(); } }, o.label))))));
   };
   render();
-  return { node: wrap, value: () => p.input.items.every(it => d.pick[it.id]) ? p.input.items.map(it => `${it.id}:${d.pick[it.id]}`).sort().join(',') : '' };
+  const node = p.input.guide ? h('div', {}, h('p', { class:'guide' }, p.input.guide), wrap) : wrap;
+  return { node, value: () => p.input.items.every(it => d.pick[it.id]) ? p.input.items.map(it => `${it.id}:${d.pick[it.id]}`).sort().join(',') : '' };
 }
 
 function makeInput(pid, p) {
   switch (p.input.type) {
+    case 'light': return lightInput(pid, p);
     case 'keyword': return keywordInput(pid, p);
     case 'choice': case 'final': return choiceInput(pid, p);
     case 'multi': return choiceInput(pid, p, true);
@@ -312,7 +397,7 @@ async function submit(pid) {
     else if (result.correct) { feedback[pid] = null; commit(actions.solve(state, pid, 'solved')); celebrate(); }
     else feedback[pid] = { kind: 'miss', text: result.near || 'Not quite. Nothing is lost, so try again or take a hint.' };
     render();
-    jump(result.correct ? '.solved' : '.feedback');
+    if (!result.correct) jump('.feedback');
   };
   if (p.input.type === 'final' && value) {
     const name = p.input.options.find(o => o.id === value)?.label;
@@ -343,10 +428,10 @@ function renderIntro(chapter) {
     h('p', { class: 'eyebrow' }, `Chapter ${chapter.number} of ${model.chapters.length}`),
     h('h1', { class: 'chapter-title' }, chapter.title),
     chapter.intro ? h('div', { class: 'scene' }, storyParas(chapter.intro)) : null,
-    chapter.letter && model.evidence[chapter.letter] ? noteSheet(model.evidence[chapter.letter]) : null,
     chapter.brief ? h('section', { class: 'brief', 'aria-label': 'Your case' }, h('span', { class: 'obj-label' }, 'Your case'), [].concat(chapter.brief).map(t => h('p', {}, t))) : null,
+    chapter.letter && model.evidence[chapter.letter] ? noteSheet(model.evidence[chapter.letter]) : null,
     chapter.aside ? h('p', { class: 'muted aside' }, chapter.aside) : null,
-    chapter.location ? locationCard(chapter.location, first ? 'You are at' : 'Go to') : h('section', { class: 'place' }, h('p', {}, 'No travel needed. Anywhere comfortable and safely stopped will do: a bench, a café, home. If you’re in the city lot, drive off first.')),
+    first ? null : chapter.location ? locationCard(chapter.location, 'Go to') : h('section', { class: 'place' }, h('p', {}, 'No travel needed. Anywhere comfortable and safely stopped will do: a bench, a café, home. If you’re in the city lot, drive off first.')),
     !first && chapter.location ? h('p', { class: 'safety' }, 'Read the directions now, before you drive. Don’t use the game while moving.') : null,
     h('div', { class: 'actions' },
       btn(first ? 'Open the case folder' : chapter.location ? 'We’re here — open the chapter' : 'Open the last folder', () => { commit(actions.openChapter(state, chapter.id)); go('play'); }, 'btn primary big')),
@@ -381,6 +466,7 @@ function renderPuzzle(pos) {
   if (!done) {
     currentInput = makeInput(pid, p);
     const fb = feedback[pid];
+    if (p.talk) wrap.append(h('aside', { class: 'talk' }, h('span', { class: 'obj-label' }, 'Compare notes'), h('p', {}, p.talk)));
     wrap.append(h('section', { class: 'work', 'aria-label': 'Your answer' }, h('h2', { class: 'sect' }, p.input.type === 'final' ? 'Your finding' : 'Work it out'), currentInput.node,
       fb ? h('p', { class: `feedback ${fb.kind}`, tabindex: '-1', role: 'status' }, fb.text) : h('p', { class: 'feedback', role: 'status' }),
       btn(p.input.type === 'final' ? 'Submit finding…' : 'Check answer', () => submit(pid), 'btn primary big')));
@@ -391,7 +477,7 @@ function renderPuzzle(pos) {
     const row = h('div', { class: 'help-row' });
     if (hintsShown < p.hints.length) row.append(btn(`Show hint ${hintsShown + 1} of ${p.hints.length}`, () => { commit(actions.hint(state, pid, p.hints.length)); render(); jump('.hint-latest'); }, 'btn ghost'));
     if (p.fallback && !state.refs[pid]) row.append(btn('Can’t access this clue', () => { commit(actions.reference(state, pid)); render(); for (const id of p.fallback) main.querySelector('#ev-' + id).open = true; jump('#ev-' + p.fallback[0]); }, 'btn ghost'));
-    row.append(btn('Reveal answer…', () => showDialog('Reveal the answer?', [h('p', {}, 'You’ll see the answer and the full reasoning, then carry on. The story continues exactly the same.')], [['Keep trying', null, 'btn ghost'], ['Reveal', () => { commit(actions.solve(state, pid, 'revealed')); render(); jump('.solved'); }, 'btn danger']]), 'btn ghost'));
+    row.append(btn('Reveal answer…', () => showDialog('Reveal the answer?', [h('p', {}, 'You’ll see the answer and the full reasoning, then carry on. The story continues exactly the same.')], [['Keep trying', null, 'btn ghost'], ['Reveal', () => { commit(actions.solve(state, pid, 'revealed')); render(); }, 'btn danger']]), 'btn ghost'));
     help.append(row);
     if (p.fallback && state.refs[pid]) help.append(h('p', { class: 'muted' }, 'The backup reference is in the evidence above. It gives you everything the place would have. You still solve it yourselves.'));
     wrap.append(help);
@@ -460,11 +546,11 @@ function renderPrep() {
     h('p', {}, prep.intro));
   return h('div', { class: 'prep' }, cover,
     h('dl', { class: 'facts' }, prep.facts.map(f => [h('dt', {}, f.label), h('dd', {}, f.value)])),
+    offlineBox,
     h('div', { class: 'actions' }, started
       ? btn('Return to the case', () => go('play'), 'btn primary big')
       : btn('Open the case', startCase, 'btn primary big'),
       !started ? h('p', { class: 'muted center' }, 'Only when you’re both at the start, drinks ordered.') : null),
-    offlineBox,
     h('p', { class: 'muted center' }, model !== latest ? 'Your existing case is open in its original edition. Restart only if you want to erase it and play the new one.' : 'Edition ' + model.contentVersion),
     h('details', { class: 'panel', open: !offline.ready || null }, h('summary', {}, 'Install on the iPhone'), h('ol', {}, prep.install.map(t => h('li', {}, t))), h('p', { class: 'muted' }, prep.contextNote)),
     h('details', { class: 'panel' }, h('summary', {}, 'What to bring'), h('ul', {}, prep.bring.map(t => h('li', {}, t)))),
@@ -573,11 +659,18 @@ async function boot() {
   const previous = store.read(raw => raw);
   if (previous?.v === 2 && previous.started) {
     model = await fetch(new URL('content/edition-2.json', base)).then(r => r.json());
+    if (store.changed()) return conflict();
   }
-  state = store.read(raw => {
-    if (raw?.v === 2 && raw.started === false && raw.index === 0 && model === latest) return newState();
-    return restoreState(model, raw);
-  }) || newState();
+  state = newState();
+  if (store.status === 'saved') {
+    try {
+      if (!(previous?.v === 2 && previous.started === false && previous.index === 0 && model === latest))
+        state = restoreState(model, previous);
+    } catch (error) {
+      store.blocked = true;
+      store.status = error.message === 'INCOMPATIBLE_SAVE' ? 'incompatible' : 'corrupt';
+    }
+  }
   const checkWindow = () => { if (store.changed()) conflict(); };
   window.addEventListener('storage', e => { if (e.key === SAVE_KEY || e.key === null) checkWindow(); });
   window.addEventListener('pageshow', checkWindow);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build site/content/adventure.json from the spoiler authoring source.
 
-The source (docs/development-spoilers/v2/case-source.json) holds plaintext
+The source (docs/development-spoilers/v3/case-source.json) holds plaintext
 answers. The deployed file stores only salted SHA-256 hashes of normalized
 answers, so a casual look at the content does not show solutions. Hints and
 reveals stay readable in the deployed file; a static site cannot fully hide them.
@@ -18,10 +18,10 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'docs/development-spoilers/v2/case-source.json'
+SOURCE = ROOT / 'docs/development-spoilers/v3/case-source.json'
 OUTPUT = ROOT / 'site/content/adventure.json'
 ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-STRUCTURED = {'choice', 'final', 'multi', 'order', 'strips', 'classify'}
+STRUCTURED = {'light', 'choice', 'final', 'multi', 'order', 'strips', 'classify'}
 
 
 def normalize_text(value):
