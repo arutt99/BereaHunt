@@ -6,6 +6,7 @@
     "build": "python3 scripts/build_case.py && python3 scripts/build_content_inventory.py",
     "test": "node --test tests/*.test.mjs",
     "playthrough": "node tests/playthrough.cjs",
+    "test:recovery": "node tests/recovery.cjs",
     "serve": "python3 -m http.server 8000 --directory site"
   }
 }
