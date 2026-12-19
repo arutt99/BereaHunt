@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docs/development-spoilers/v3/case-source.json'
 OUTPUT = ROOT / 'site/content/adventure.json'
 ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-STRUCTURED = {'light', 'choice', 'final', 'multi', 'order', 'strips', 'classify'}
+STRUCTURED = {'section', 'light', 'choice', 'final', 'multi', 'order', 'strips', 'classify'}
 
 
 def normalize_text(value):

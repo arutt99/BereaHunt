@@ -159,16 +159,18 @@ function renderBlock(b) {
     default: return h('p', {}, b.x || '');
   }
 }
+let sketchNumber = 0;
 function fallsSketch() {
+  const suffix = ++sketchNumber;
   return h('figure', { class: 'sketch' }, svg(`<svg viewBox="0 0 320 170" role="img" aria-label="Helen's sketch: a hard layer of sandstone on top, a softer layer of shale beneath it, water pouring over the edge, and broken blocks below.">
-    <defs><pattern id="sh" width="8" height="5" patternUnits="userSpaceOnUse"><path d="M0 4.5h8" stroke="currentColor" stroke-width=".7" opacity=".55"/></pattern>
-    <pattern id="ss" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 9.5h14M7 0v10" stroke="currentColor" stroke-width=".8" opacity=".5"/></pattern></defs>
-    <path d="M8 40 H196 V72 H8Z" fill="url(#ss)" stroke="currentColor" stroke-width="1.6"/>
-    <path d="M8 72 H170 Q160 98 172 128 H8Z" fill="url(#sh)" stroke="currentColor" stroke-width="1.6"/>
+    <defs><pattern id="sh${suffix}" width="8" height="5" patternUnits="userSpaceOnUse"><path d="M0 4.5h8" stroke="currentColor" stroke-width=".7" opacity=".55"/></pattern>
+    <pattern id="ss${suffix}" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 9.5h14M7 0v10" stroke="currentColor" stroke-width=".8" opacity=".5"/></pattern></defs>
+    <path d="M8 40 H196 V72 H8Z" fill="url(#ss${suffix})" stroke="currentColor" stroke-width="1.6"/>
+    <path d="M8 72 H170 Q160 98 172 128 H8Z" fill="url(#sh${suffix})" stroke="currentColor" stroke-width="1.6"/>
     <path d="M196 44 C214 60 214 110 220 150" fill="none" stroke="#3d78a8" stroke-width="5" stroke-linecap="round" opacity=".75"/>
     <path d="M8 34 H196" stroke="#3d78a8" stroke-width="5" stroke-linecap="round" opacity=".75"/>
     <path d="M226 150 l14 -10 l12 8 l-8 10z M250 156 l12 -8 l10 6 l-10 7z" fill="none" stroke="currentColor" stroke-width="1.4"/>
-    <text x="16" y="62" class="sk">A — hard</text><text x="16" y="104" class="sk">B — soft</text>
+    <path d="M112 36 l-5 11 8 8 -4 19" fill="none" stroke="#3d78a8" stroke-width="3"/><text x="16" y="62" class="sk">A — hard</text><text x="16" y="104" class="sk">B — soft</text>
     <text x="228" y="40" class="sk">river</text><text x="236" y="136" class="sk">fallen</text>
     <path d="M178 86 l-14 0" stroke="currentColor" stroke-width="1.2" marker-end=""/><text x="182" y="90" class="sk sm">hollow?</text>
   </svg>`), h('figcaption', {}, 'Helen’s sketch (not to scale)'));
@@ -324,6 +326,53 @@ function choiceInput(pid, p, multi = false) {
   return { node: h('div', { class: 'tool' }, multi ? h('p', { class: 'help' }, 'Select all that apply.') : null, wrap), value: () => [...d.sel].sort().join(',') };
 }
 
+// Labels are tied to an actual feature of the section. Use the drawing or
+// the full text key below it. Both edit the same draft, including after reload.
+function fieldInput(pid, p) {
+  const d = draft(pid, {seq:[]});
+  const board = h('div', {class:'section-board'});
+  const sketch = fallsSketch();
+  sketch.querySelector('figcaption').remove();
+  const overlay = h('div', {class:'annotations'});
+  const key = h('div', {class:'field-key'});
+  const trace = h('div', {class:'trace',role:'status'});
+  const controls = [];
+  const paint = () => {
+    for (const b of controls) {
+      const pos = d.seq.indexOf(b.dataset.id);
+      b.setAttribute('aria-pressed', String(pos >= 0));
+      b.disabled = pos < 0 && d.seq.length === p.input.use;
+    }
+    trace.textContent = Array.from({length:p.input.use}, (_,i)=>
+      p.input.items.find(x=>x.id===d.seq[i])?.x[0] || '·').join('  ');
+  };
+  for (const item of p.input.items) {
+    const choose = () => {
+      const i = d.seq.indexOf(item.id);
+      if (i >= 0) d.seq.splice(i, 1);
+      else if (d.seq.length < p.input.use) d.seq.push(item.id);
+      paint(); save();
+    };
+    const attrs = { 'data-id':item.id, 'aria-label':item.x };
+    const row = btn(item.x,choose,'btn field-row',attrs);
+    key.append(row);
+    controls.push(row);
+    if (item.point) {
+      const [x,y] = item.point;
+      const marker = btn(item.x[0],choose,'marker', { ...attrs, style:`left:${x}%;top:${y}%` });
+      overlay.append(marker);
+      controls.push(marker);
+    }
+  }
+  board.append(sketch, overlay);
+  paint();
+  return { node:h('div', {class:'tool'},
+    h('p',{class:'help'}, 'Trace the process by tapping letters on the section or lines in the key. Tap again to remove.'),
+    board, h('div',{class:'plate-foot'},trace,
+      btn('Clear',()=>{ d.seq=[]; paint(); save(); },'btn ghost small')), key),
+    value:()=> d.seq.length === p.input.use ? d.seq.join(',') : '' };
+}
+
 function sequenceInput(pid, p, strips = false) {
   const items = p.input.items;
   const need = p.input.use || items.length;
@@ -375,6 +424,7 @@ function classifyInput(pid, p) {
 
 function makeInput(pid, p) {
   switch (p.input.type) {
+    case 'section': return fieldInput(pid, p);
     case 'light': return lightInput(pid, p);
     case 'keyword': return keywordInput(pid, p);
     case 'choice': case 'final': return choiceInput(pid, p);
@@ -393,7 +443,7 @@ async function submit(pid) {
   const run = async () => {
     const result = await checkAnswer(pid, p, value);
     if (store.blocked || state.done[pid] || position(model, state).puzzleId !== pid) return;
-    if (result.empty) feedback[pid] = { kind: 'info', text: p.input.type === 'classify' ? 'Choose an answer for every line first.' : p.input.type === 'strips' || p.input.type === 'order' ? 'Place every piece first.' : 'Enter an answer first.' };
+    if (result.empty) feedback[pid] = { kind: 'info', text: p.input.type === 'classify' ? 'Choose an answer for every line first.' : p.input.type === 'section' ? 'Trace four stages first.' : p.input.type === 'strips' || p.input.type === 'order' ? 'Fill all the spaces first.' : 'Enter an answer first.' };
     else if (result.correct) { feedback[pid] = null; commit(actions.solve(state, pid, 'solved')); celebrate(); }
     else feedback[pid] = { kind: 'miss', text: result.near || 'Not quite. Nothing is lost, so try again or take a hint.' };
     render();

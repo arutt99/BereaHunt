@@ -348,3 +348,11 @@ dialog:has(.compare) { width: min(96vw, 640px); max-width: none; max-height: 94d
 .guide { font-size: 16px; padding: 12px; background: var(--paper-2); border-left: 3px solid var(--blue); }
 .choice[role="checkbox"] .tick { border-radius: 4px; }
 @media (max-width: 360px) { .cl-row .seg { display: grid; grid-template-columns: 1fr; } }
+.section-board { position: relative; margin: 12px 0; }
+.section-board .sketch { margin: 0; padding: 0; }
+.annotations { position: absolute; inset: 0; }
+.marker { position: absolute; width: 44px; height: 44px; transform: translate(-50%,-50%); color: white; background: #275269; border: 2px solid #fff3d3; border-radius: 50%; font: bold 18px var(--f-mono); box-shadow: 0 2px 4px #1115; cursor: pointer; }
+.field-key { display: grid; gap: 6px; margin-top: 12px; }
+.field-row { justify-content: flex-start; text-align: left; font-weight: 400; }
+.field-row[aria-pressed=true], .marker[aria-pressed=true] { background:#843e13; color:#fff; }
+.trace { letter-spacing: .23em; font: bold 24px var(--f-mono); }

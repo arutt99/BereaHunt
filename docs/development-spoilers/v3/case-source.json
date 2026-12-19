@@ -81,7 +81,7 @@
       "number": 1,
       "title": "The Envelope",
       "location": "L0",
-      "intro": "There’s a cream envelope under your drinks. Both your names, in blue pencil. Inside, a note from Claire Marsh.",
+      "intro": "Beneath your drinks is an envelope from Claire Marsh. Inside is a copy of a letter worth a small fortune and a request to finish her aunt Helen’s work.",
       "puzzles": [
         "P1",
         "P2"
@@ -90,8 +90,8 @@
       "letter": "E01",
       "aside": "The envelope is part of the story. Everything you need is on this phone.",
       "brief": [
-        "Finish Helen’s investigation. Was the letter genuine? Who did she arrange to meet?",
-        "Start with her notebook. Wait for confirmed directions before you travel."
+        "Finish Helen’s investigation. Is the letter genuine? What drew her back to a quarry at night?",
+        "Begin with her notebook. Wait for confirmed directions before you travel. At the end, agree on one name."
       ]
     },
     {
@@ -437,7 +437,7 @@
         },
         {
           "t": "hand",
-          "x": "One label belongs to my class on making lakes. Set it aside. Keep the other four in cause-and-effect order."
+          "x": "One label in my key belongs to a different class. Follow the four marks in the drawing, from the first cause to the last effect."
         }
       ]
     },
@@ -977,7 +977,7 @@
     "P3": {
       "chapter": "C2",
       "title": "Under the lip",
-      "objective": "Arrange four labels in cause-and-effect order. Read the letters down the side.",
+      "objective": "Trace the four stages on Helen’s cross-section, starting with the cause. Read the letters in order.",
       "evidence": [
         "E09"
       ],
@@ -986,12 +986,16 @@
         "E10"
       ],
       "input": {
-        "type": "order",
+        "type": "section",
         "use": 4,
         "items": [
           {
             "id": "under",
-            "x": "L  ·  A shelf projects over a hollow."
+            "x": "L  ·  A shelf projects over a hollow.",
+            "point": [
+              61,
+              30
+            ]
           },
           {
             "id": "lake",
@@ -999,15 +1003,27 @@
           },
           {
             "id": "break",
-            "x": "D  ·  A block drops off the lip."
+            "x": "D  ·  A block drops off the lip.",
+            "point": [
+              81,
+              80
+            ]
           },
           {
             "id": "seep",
-            "x": "F  ·  Water works its way through cracks in A."
+            "x": "F  ·  Water works its way through cracks in A.",
+            "point": [
+              35,
+              25
+            ]
           },
           {
             "id": "shale",
-            "x": "O  ·  Part of layer B washes away."
+            "x": "O  ·  Part of layer B washes away.",
+            "point": [
+              43,
+              67
+            ]
           }
         ]
       },

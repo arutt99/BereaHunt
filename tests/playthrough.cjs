@@ -55,6 +55,15 @@ async function solve(page, pid, { wrongFirst = false } = {}) {
       await page.locator('.choice', { hasText: p.input.options.find(o => o.id === answer).label }).click();
       await check(); await page.getByRole('button', { name: 'Submit finding', exact: true }).click(); break;
     }
+    case 'section':
+      if (wrongFirst) {
+        await page.locator('.field-row[data-id="lake"]').click();
+        await check();
+        await page.locator('.feedback.info').waitFor();
+        await page.getByRole('button',{name:'Clear'}).click();
+      }
+      for (const id of answer.split(',')) await page.locator('.marker[data-id="'+id+'"]').click();
+      await check(); break;
     case 'order':
       if (wrongFirst) {
         for (const id of [...answer.split(',')].reverse()) await page.locator('.pool .card-btn', { hasText: p.input.items.find(i => i.id === id).x }).click();
@@ -104,6 +113,12 @@ async function solve(page, pid, { wrongFirst = false } = {}) {
       let n = 0;
       for (const chapter of source.chapters) {
         await page.locator('.chapter-title', { hasText: chapter.title }).waitFor();
+        if (chapter.number === 1) {
+          await page.evaluate(()=>document.fonts.ready);
+          const top = await page.locator('.brief').evaluate(b=>b.getBoundingClientRect().top);
+          assert(top < height,'brief hidden on opening');
+          console.log('Opening',width,'brief starts at',Math.round(top),'page height',await page.evaluate(()=>document.documentElement.scrollHeight));
+        }
         await snap(`c${chapter.number}-intro`);
         await page.locator('.intro .btn.primary').click();
         for (const pid of chapter.puzzles) {
@@ -119,6 +134,17 @@ async function solve(page, pid, { wrongFirst = false } = {}) {
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1), mode+' overflow '+n);
           };
           await fits();
+          if (mode==='backup') {
+            const doc = page.locator('.evidence .doc').last();
+            await doc.evaluate(d=>{ d.open=true; });
+            await page.getByRole('button',{name:'Answer',exact:true}).click();
+            await page.waitForTimeout(100);
+            const y = await page.evaluate(()=>scrollY);
+            await page.getByRole('button',{name:'File',exact:true}).click();
+            await page.getByRole('button',{name:'Case',exact:true}).click();
+            assert(await doc.evaluate(d=>d.open));
+            assert(Math.abs(await page.evaluate(()=>scrollY)-y)<3,'reading position lost');
+          }
           if (mode !== 'solve' && puzzle.fallback) {
             await page.getByRole('button', {name:'Can’t access this clue'}).click();
             for (const id of puzzle.fallback) await page.locator('#ev-'+id+'[open]').waitFor();

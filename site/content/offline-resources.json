@@ -108,8 +108,8 @@
     },
     {
       "path": "content/adventure.json",
-      "sha256": "07f3c7200c39c4b25e7a3a2e5b1cdacf6551b02f59eae1c21294bdfc9196d389",
-      "byteLength": 48771,
+      "sha256": "bd290732b7630fde12e667f67392b0e655980da5c47fa95ea76d1de364edcd1f",
+      "byteLength": 49088,
       "required": true
     },
     {
@@ -138,14 +138,14 @@
     },
     {
       "path": "scripts/app.js",
-      "sha256": "4fa9ffba667ea283f7100516077030cec42d5ca52491d60d63dd8fdd3653580c",
-      "byteLength": 44040,
+      "sha256": "809b6b07033d4467483b64f96246cdf7bc7d0debe60f3e2b067e2e1e538d9472",
+      "byteLength": 46244,
       "required": true
     },
     {
       "path": "scripts/engine.js",
-      "sha256": "b8f8260d22d1898b9c457952750174da2283e33ec6c03241708500ff1ef7a6e0",
-      "byteLength": 6610,
+      "sha256": "9dc712cad702285cd330e3c3d9b5efe9caf4d85cd4e91dae1c1020c3cde72ebc",
+      "byteLength": 6637,
       "required": true
     },
     {
@@ -168,8 +168,8 @@
     },
     {
       "path": "styles/app.css",
-      "sha256": "f7ee62bb337b42772ffc8760e128591bcb2d45bff07630d425f0726a948f2f89",
-      "byteLength": 28614,
+      "sha256": "5db59019e4522142d91375cc12eb6b63b4e78e3c9e00103fc156b2c4d0bf9086",
+      "byteLength": 29314,
       "required": true
     }
   ]

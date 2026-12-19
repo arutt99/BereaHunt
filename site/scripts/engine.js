@@ -11,7 +11,7 @@ export const normalizeKeyword = value => String(value).normalize('NFKC').toLower
 
 export function normalizeFor(kind, value) {
   if (kind === 'keyword') return normalizeKeyword(value);
-  if (['light', 'choice', 'final', 'multi', 'order', 'strips', 'classify'].includes(kind)) return String(value).trim().toLowerCase();
+  if (['section', 'light', 'choice', 'final', 'multi', 'order', 'strips', 'classify'].includes(kind)) return String(value).trim().toLowerCase();
   return normalizeText(value);
 }
 
@@ -77,7 +77,7 @@ export function restoreState(model, raw) {
       case 'light': require(typeof d.flipped === 'boolean' && list(d.sel, inp.options) && d.sel.length <= 1); break;
       case 'keyword': require(typeof d.key === 'string'); break;
       case 'text': require(typeof d.v === 'string'); break;
-      case 'order': case 'strips': require(list(d.seq, inp.items) && d.seq.length <= (inp.use || inp.items.length)); break;
+      case 'section': case 'order': case 'strips': require(list(d.seq, inp.items) && d.seq.length <= (inp.use || inp.items.length)); break;
       case 'classify': require(record(d.pick) && Object.entries(d.pick).every(([k,v]) => known(inp.items, k) && known(inp.options, v))); break;
       default: require(list(d.sel, inp.options) && (inp.type === 'multi' || d.sel.length <= 1));
     }
