@@ -1,5 +1,5 @@
 // Game rules: progression, answer checking and unlocked evidence. No DOM access.
-export const STATE_VERSION = 2;
+export const STATE_VERSION = 3;
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 export function normalizeText(value) {
@@ -43,15 +43,44 @@ export function puzzleOrder(model) { return model.chapters.flatMap(c => c.puzzle
 export function chapterOf(model, puzzleId) { return model.chapters.find(c => c.puzzles.includes(puzzleId)); }
 
 export function newState() {
-  return { v: STATE_VERSION, started: false, index: 0, done: {}, hints: {}, refs: {}, seen: {}, outro: {}, finished: false };
+  return { v: STATE_VERSION, started: false, drafts: {}, index: 0, done: {}, hints: {}, refs: {}, seen: {}, outro: {}, finished: false };
 }
 
 export function restoreState(model, raw) {
-  if (!raw || raw.v !== STATE_VERSION) throw Error('INCOMPATIBLE_SAVE');
+  const legacy = model.contentVersion?.startsWith('2.');
+  if (!raw || (raw.v !== STATE_VERSION && !(legacy && raw.v === 2))) throw Error('INCOMPATIBLE_SAVE');
   const order = puzzleOrder(model);
   const s = { ...newState(), ...raw };
-  if (!Number.isInteger(s.index) || s.index < 0 || s.index > order.length) throw Error('CORRUPT_SAVE');
-  for (const key of ['done', 'hints', 'refs', 'seen', 'outro']) if (typeof s[key] !== 'object' || !s[key]) throw Error('CORRUPT_SAVE');
+  const require = ok => { if (!ok) throw Error('CORRUPT_SAVE'); };
+  const record = obj => obj && typeof obj === 'object' && !Array.isArray(obj);
+  require(Number.isInteger(s.index) && s.index >= 0 && s.index <= order.length);
+  require(typeof s.started === 'boolean' && s.finished === (s.index === order.length));
+  for (const key of ['done', 'hints', 'refs', 'seen', 'outro']) require(record(raw[key]));
+  require(record(s.drafts));
+  const at = pid => order.indexOf(pid);
+  const visited = pid => at(pid) >= 0 && at(pid) <= s.index && s.seen[chapterOf(model, pid).id];
+  for (const ch of model.chapters) {
+    const first = at(ch.puzzles[0]);
+    if (s.seen[ch.id]) require(s.started && first <= s.index);
+    if (first < s.index) require(s.seen[ch.id] === true);
+  }
+  for (const pid of order.slice(0, s.index)) require(s.done[pid]);
+  for (const [pid, how] of Object.entries(s.done)) require(visited(pid) && ['solved', 'revealed'].includes(how));
+  for (const [pid, n] of Object.entries(s.hints)) require(visited(pid) && Number.isInteger(n) && n >= 0 && n <= 3);
+  for (const pid of Object.keys(s.refs)) require(visited(pid) && model.puzzles[pid].fallback);
+  for (const [pid, d] of Object.entries(s.drafts)) {
+    require(visited(pid) && record(d));
+    const inp = model.puzzles[pid].input;
+    const known = (xs, id) => xs.some(item => item.id === id);
+    const list = (ids, items) => Array.isArray(ids) && new Set(ids).size === ids.length && ids.every(id => known(items, id));
+    switch (inp.type) {
+      case 'keyword': require(typeof d.key === 'string'); break;
+      case 'text': require(typeof d.v === 'string'); break;
+      case 'order': case 'strips': require(list(d.seq, inp.items) && d.seq.length <= (inp.use || inp.items.length)); break;
+      case 'classify': require(record(d.pick) && Object.entries(d.pick).every(([k,v]) => known(inp.items, k) && known(inp.options, v))); break;
+      default: require(list(d.sel, inp.options) && (inp.type === 'multi' || d.sel.length <= 1));
+    }
+  }
   return s;
 }
 

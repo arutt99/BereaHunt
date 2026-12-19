@@ -14,6 +14,10 @@ export class Persistence {
       this.blocked = true; this.status = error.message === 'INCOMPATIBLE_SAVE' ? 'incompatible' : 'corrupt'; return null;
     }
   }
+  changed() {
+    try { return this.storage.getItem(SAVE_KEY) !== this.lastRaw; }
+    catch { return false; }
+  }
   save(state) {
     if (this.blocked) return false;
     try {
@@ -24,8 +28,10 @@ export class Persistence {
   }
   restart(state) {
     // No clear(): only this investigation's save may be replaced.
-    try { this.lastRaw = this.storage.getItem(SAVE_KEY); }
-    catch { this.lastRaw = null; }
-    this.blocked = false; return this.save(state);
+    if (this.status === 'conflict') return false;
+    this.blocked = false;
+    const ok = this.save(state);
+    if (!ok) this.blocked = true;
+    return ok;
   }
 }

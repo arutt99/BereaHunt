@@ -1,6 +1,6 @@
 import { actions, checkAnswer, decipher, keyedAlphabet, newState, position, puzzleOrder, restoreState, unlockedEvidence, visitedLocations, chapterOf } from './engine.js';
 import { connectOffline, workerRequest } from './offline.js';
-import { Persistence } from './persistence.js';
+import { Persistence, SAVE_KEY } from './persistence.js';
 
 // ---------- tiny DOM helper ----------
 function h(tag, attrs = {}, ...kids) {
@@ -23,17 +23,35 @@ const main = document.querySelector('#main');
 const tabs = document.querySelector('#tabs');
 const dialog = document.querySelector('#dialog');
 const saveStatus = document.querySelector('#save-status');
-let prep, model, state, store;
+let prep, model, state, store, latest;
 let view = 'prep', fileTab = 'evidence';
 let offline = { supported: false, ready: false, busy: false, message: 'Checking…' };
-const drafts = {}; // per-puzzle unsent input
 const feedback = {};
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function conflict() {
+  store.status = 'conflict';
+  store.blocked = true;
+  if (dialog.open) dialog.close();
+  saveStatus.textContent = 'Paused';
+  saveStatus.classList.add('warn');
+  tabs.hidden = true;
+  view = 'conflict';
+  main.replaceChildren(h('section', { class: 'panel' }, h('h1', {}, 'Progress changed elsewhere'),
+    h('p', {}, 'Another window changed this investigation. Play in one window at a time. Reload to use the latest save.'),
+    btn('Reload saved progress', () => location.reload(), 'btn primary')));
+  window.scrollTo(0, 0);
+}
+
 function save() {
-  store.save(state);
-  saveStatus.textContent = store.status === 'saved' ? 'Saved' : store.status === 'unavailable' || store.status === 'writeFailed' ? 'Not saving!' : '';
-  saveStatus.classList.toggle('warn', store.status !== 'saved');
+  if (store.save(state)) {
+    saveStatus.textContent = 'Saved';
+    saveStatus.classList.remove('warn');
+  } else if (store.status === 'conflict') conflict();
+  else {
+    saveStatus.textContent = 'Not saving!';
+    saveStatus.classList.add('warn');
+  }
 }
 function commit(next) { if (next === state) return; state = next; save(); }
 
@@ -44,6 +62,7 @@ function showDialog(title, body, buttons) {
 }
 
 function go(next, opts = {}) {
+  if (store.blocked) return;
   view = next;
   render();
   if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
@@ -119,7 +138,7 @@ function renderEvidence(id, { open = false, fresh = false, inPuzzle = false } = 
 }
 
 // ---------- puzzle inputs ----------
-function draft(pid, init) { if (!(pid in drafts)) drafts[pid] = init; return drafts[pid]; }
+function draft(pid, init) { return state.drafts[pid] ??= init; }
 
 function keywordInput(pid, p) {
   const d = draft(pid, { key: '' });
@@ -133,7 +152,7 @@ function keywordInput(pid, p) {
       h('p', { class: 'alpha-cap' }, 'Top row: Helen’s alphabet. Bottom row: what each letter means.'));
     out.textContent = key.length >= 2 ? decipher(p.input.cipher, key) : 'Type a key word to decode the line.';
   };
-  const input = h('input', { id: `in-${pid}`, class: 'field mono', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', value: d.key, oninput: e => { d.key = e.target.value; update(); } });
+  const input = h('input', { id: `in-${pid}`, class: 'field mono', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', value: d.key, oninput: e => { d.key = e.target.value; update(); save(); } });
   update();
   return {
     node: h('div', { class: 'tool tool-keyword' }, h('p', { class: 'cipher big' }, p.input.cipher), h('label', { for: `in-${pid}`, class: 'label' }, p.input.label), input, h('p', { class: 'help' }, p.input.help), strip, h('div', { class: 'decoded-wrap' }, h('span', { class: 'label' }, 'Decoded'), out)),
@@ -143,7 +162,7 @@ function keywordInput(pid, p) {
 
 function textInput(pid, p) {
   const d = draft(pid, { v: '' });
-  const input = h('input', { id: `in-${pid}`, class: 'field', autocomplete: 'off', inputmode: p.input.inputmode || 'text', placeholder: p.input.placeholder || '', value: d.v, oninput: e => { d.v = e.target.value; }, onkeydown: e => { if (e.key === 'Enter') submit(pid); } });
+  const input = h('input', { id: `in-${pid}`, class: 'field', autocomplete: 'off', inputmode: p.input.inputmode || 'text', placeholder: p.input.placeholder || '', value: d.v, oninput: e => { d.v = e.target.value; save(); }, onkeydown: e => { if (e.key === 'Enter') submit(pid); } });
   return { node: h('div', { class: 'tool' }, h('label', { for: `in-${pid}`, class: 'label' }, p.input.label || 'Answer'), input), value: () => d.v };
 }
 
@@ -155,7 +174,7 @@ function choiceInput(pid, p, multi = false) {
     wrap.append(h('button', { type: 'button', class: 'choice', 'data-id': o.id, onclick: () => {
       if (multi) d.sel = d.sel.includes(o.id) ? d.sel.filter(x => x !== o.id) : [...d.sel, o.id];
       else d.sel = [o.id];
-      paint();
+      paint(); save();
     } }, h('span', { class: 'tick', 'aria-hidden': 'true' }), o.label));
   }
   paint();
@@ -172,15 +191,15 @@ function sequenceInput(pid, p, strips = false) {
     for (let i = 0; i < need; i++) {
       const id = d.seq[i];
       const it = items.find(x => x.id === id);
-      placed.append(h('li', { class: `slot${it ? ' filled' : ''}` }, it ? (strips ? stripNode(it, () => { d.seq.splice(i, 1); render(); }) : btn([h('span', { class: 'n' }, i + 1), it.x], () => { d.seq.splice(i, 1); render(); }, 'card-btn placed', { 'aria-label': `Remove step ${i + 1}: ${it.x}` })) : h('span', { class: 'empty' }, `${strips ? 'Scrap' : 'Step'} ${i + 1}`)));
+      placed.append(h('li', { class: `slot${it ? ' filled' : ''}` }, it ? (strips ? stripNode(it, () => { d.seq.splice(i, 1); render(); save(); }) : btn([h('span', { class: 'n' }, i + 1), it.x], () => { d.seq.splice(i, 1); render(); save(); }, 'card-btn placed', { 'aria-label': `Remove step ${i + 1}: ${it.x}` })) : h('span', { class: 'empty' }, `${strips ? 'Scrap' : 'Step'} ${i + 1}`)));
     }
     const pool = h('div', { class: 'pool', 'aria-label': 'Unplaced' });
-    for (const it of items) if (!d.seq.includes(it.id)) pool.append(strips ? stripNode(it, () => { if (d.seq.length < need) { d.seq.push(it.id); render(); } }) : btn(it.x, () => { if (d.seq.length < need) { d.seq.push(it.id); render(); } }, 'card-btn'));
+    for (const it of items) if (!d.seq.includes(it.id)) pool.append(strips ? stripNode(it, () => { if (d.seq.length < need) { d.seq.push(it.id); render(); save(); } }) : btn(it.x, () => { if (d.seq.length < need) { d.seq.push(it.id); render(); save(); } }, 'card-btn'));
     wrap.replaceChildren(...[
       h('p', { class: 'help' }, strips ? `Tap scraps to lay them down from top to bottom (${need} of ${items.length}). Tap a placed scrap to take it back.` : 'Tap the cards in order. Tap a placed card to take it back.'),
       placed,
       pool.childNodes.length ? h('div', {}, h('p', { class: 'label' }, strips ? 'Loose scraps' : 'Cards'), pool) : null,
-      d.seq.length ? btn('Clear', () => { d.seq = []; render(); }, 'btn ghost small') : null,
+      d.seq.length ? btn('Clear', () => { d.seq = []; render(); save(); }, 'btn ghost small') : null,
     ].filter(Boolean));
   };
   render();
@@ -204,7 +223,7 @@ function classifyInput(pid, p) {
   const render = () => {
     wrap.replaceChildren(...p.input.items.map(it => h('div', { class: 'cl-row' },
       h('p', { class: 'cl-text' }, h('span', { class: 'cl-id' }, it.id.toUpperCase()), it.x),
-      h('div', { class: 'seg', role: 'radiogroup', 'aria-label': `Line ${it.id.toUpperCase()}` }, ...p.input.options.map(o => h('button', { type: 'button', role: 'radio', 'aria-checked': String(d.pick[it.id] === o.id), class: `seg-btn${d.pick[it.id] === o.id ? ' on' : ''} seg-${o.id}`, onclick: () => { d.pick[it.id] = o.id; render(); } }, o.label))))));
+      h('div', { class: 'seg', role: 'radiogroup', 'aria-label': `Line ${it.id.toUpperCase()}` }, ...p.input.options.map(o => h('button', { type: 'button', role: 'radio', 'aria-checked': String(d.pick[it.id] === o.id), class: `seg-btn${d.pick[it.id] === o.id ? ' on' : ''} seg-${o.id}`, onclick: () => { d.pick[it.id] = o.id; render(); save(); } }, o.label))))));
   };
   render();
   return { node: wrap, value: () => p.input.items.every(it => d.pick[it.id]) ? p.input.items.map(it => `${it.id}:${d.pick[it.id]}`).sort().join(',') : '' };
@@ -228,6 +247,7 @@ async function submit(pid) {
   const value = currentInput?.value() ?? '';
   const run = async () => {
     const result = await checkAnswer(pid, p, value);
+    if (store.blocked || state.done[pid] || position(model, state).puzzleId !== pid) return;
     if (result.empty) feedback[pid] = { kind: 'info', text: p.input.type === 'classify' ? 'Choose an answer for every line first.' : p.input.type === 'strips' || p.input.type === 'order' ? 'Place every piece first.' : 'Enter an answer first.' };
     else if (result.correct) { feedback[pid] = null; commit(actions.solve(state, pid, 'solved')); celebrate(); }
     else feedback[pid] = { kind: 'miss', text: result.near || 'Not quite. Nothing is lost, so try again or take a hint.' };
@@ -375,17 +395,27 @@ function renderPrep() {
       : btn('Open the case', startCase, 'btn primary big'),
       !started ? h('p', { class: 'muted center' }, 'Only when you’re both at the start, drinks ordered.') : null),
     offlineBox,
+    h('p', { class: 'muted center' }, model !== latest ? 'Your existing case is open in its original edition. Restart only if you want to erase it and play the new one.' : 'Edition ' + model.contentVersion),
     h('details', { class: 'panel', open: !offline.ready || null }, h('summary', {}, 'Install on the iPhone'), h('ol', {}, prep.install.map(t => h('li', {}, t))), h('p', { class: 'muted' }, prep.contextNote)),
     h('details', { class: 'panel' }, h('summary', {}, 'What to bring'), h('ul', {}, prep.bring.map(t => h('li', {}, t)))),
     h('details', { class: 'panel' }, h('summary', {}, 'Daylight & conditions'), h('p', {}, prep.daylight)),
     h('details', { class: 'panel' }, h('summary', {}, 'How it works'), h('ul', {}, prep.rules.map(t => h('li', {}, t)))),
-    started ? h('details', { class: 'panel' }, h('summary', {}, 'Restart'), h('p', {}, 'Erase this phone’s progress and start the case from the beginning.'), btn('Restart the investigation…', () => showDialog('Erase all progress?', [h('p', {}, 'This deletes your saved investigation on this phone. It can’t be undone.')], [['Cancel', null, 'btn ghost'], ['Erase and restart', restartCase, 'btn danger']]), 'btn danger')) : null);
+    started ? h('details', { class: 'panel' }, h('summary', {}, 'Restart'), h('p', {}, 'Erase this phone’s progress and start the case from the beginning.'), btn('Restart the investigation…', confirmRestart, 'btn danger')) : null);
 }
 
 function restartCase() {
-  for (const k of Object.keys(drafts)) delete drafts[k];
-  for (const k of Object.keys(feedback)) delete feedback[k];
-  state = newState(); store.restart(state); save(); go('prep');
+  const fresh = newState();
+  if (!store.restart(fresh)) {
+    if (store.status === 'conflict') return conflict();
+    showDialog('Couldn’t restart', 'The save could not be replaced. Check storage and reopen the app.', [['Close']]);
+    return;
+  }
+  location.reload();
+}
+
+function confirmRestart() {
+  showDialog('Erase all progress?', [h('p', {}, 'This deletes your saved investigation on this phone. It can’t be undone.')],
+    [['Cancel', null, 'btn ghost'], ['Erase and restart', restartCase, 'btn danger']]);
 }
 
 function startCase() {
@@ -402,6 +432,7 @@ function renderTabs() {
 }
 
 function render(opts = {}) {
+  if (store.blocked) return;
   const y = window.scrollY;
   renderTabs();
   let node;
@@ -416,53 +447,75 @@ function render(opts = {}) {
 }
 
 // ---------- offline ----------
+function refreshSetup() {
+  if (view !== 'prep' || store.blocked) return;
+  const box = main.querySelector('.offline');
+  if (box) box.replaceWith(renderPrep().querySelector('.offline'));
+}
 async function doCheck() {
-  offline.busy = true; offline.message = 'Checking every file on this phone…'; render({ keepScroll: true });
+  offline.busy = true; offline.message = 'Checking every file on this phone…'; refreshSetup();
   try {
-    const r = await workerRequest('CHECK', d => { offline.message = `Checking… ${d.done} / ${d.total}`; render({ keepScroll: true }); });
+    const r = await workerRequest('CHECK', d => { offline.message = `Checking… ${d.done} / ${d.total}`; refreshSetup(); });
     offline.ready = !!r.ready;
     offline.message = r.ready ? 'Every chapter, clue, hint and backup is saved on this phone. You can play with no signal.' : 'Not everything is saved yet. Connect to the internet and tap Download for offline play.';
-  } catch { offline.message = 'Couldn’t check. Open the app with a connection and try again.'; }
-  offline.busy = false; render({ keepScroll: true });
+    if (offline.ready && offline.pending) offline.message = offline.pending;
+  } catch { offline.ready = false; offline.message = 'Couldn’t check. Open the app with a connection and try again.'; }
+  offline.busy = false; refreshSetup();
 }
 async function doDownload() {
-  offline.busy = true; offline.message = 'Downloading…'; render({ keepScroll: true });
+  offline.busy = true; offline.message = 'Downloading…'; refreshSetup();
   try {
-    const r = await workerRequest('DOWNLOAD', d => { offline.message = d.phase === 'download' ? `Downloading… ${d.done} / ${d.total} files` : `Checking… ${d.done} / ${d.total}`; render({ keepScroll: true }); });
+    const r = await workerRequest('DOWNLOAD', d => { offline.message = d.phase === 'download' ? `Downloading… ${d.done} / ${d.total} files` : `Checking… ${d.done} / ${d.total}`; refreshSetup(); });
     offline.busy = false; await doCheck();
     const running = offline.pkg;
     if (!running && r?.id) offline.pkg = r.id; // first download: this page already runs that version
     if (offline.ready && running && r?.id && r.id !== running) {
-      offline.message = 'A newer version is downloaded and ready offline. Close the app completely and reopen it to load it. Your progress is kept.';
-      render({ keepScroll: true });
+      offline.message = offline.pending = 'Update downloaded. Close and reopen to use it. An open case keeps its original edition.';
+      refreshSetup();
     }
     return;
   } catch { offline.message = 'The download didn’t finish. Your progress is safe. Check your connection and try again.'; }
-  offline.busy = false; render({ keepScroll: true });
+  offline.busy = false; refreshSetup();
 }
 
 // ---------- boot ----------
 async function boot() {
   const base = new URL('../', import.meta.url);
   [prep, model] = await Promise.all(['content/preparation.json', 'content/adventure.json'].map(p => fetch(new URL(p, base)).then(r => { if (!r.ok) throw Error(p); return r.json(); })));
-  store = new Persistence(localStorage);
-  state = store.read(raw => restoreState(model, raw)) || newState();
+  latest = model;
+  let storage;
+  try { storage = window.localStorage; } catch { /* play in memory with a warning */ }
+  store = new Persistence(storage);
+  // Keep the original puzzle order and unlocked evidence for existing players.
+  const previous = store.read(raw => raw);
+  if (previous?.v === 2 && previous.started) {
+    model = await fetch(new URL('content/edition-2.json', base)).then(r => r.json());
+  }
+  state = store.read(raw => {
+    if (raw?.v === 2 && raw.started === false && raw.index === 0 && model === latest) return newState();
+    return restoreState(model, raw);
+  }) || newState();
+  const checkWindow = () => { if (store.changed()) conflict(); };
+  window.addEventListener('storage', e => { if (e.key === SAVE_KEY || e.key === null) checkWindow(); });
+  window.addEventListener('pageshow', checkWindow);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkWindow(); });
   if (store.blocked) {
-    main.replaceChildren(h('div', { class: 'prep' }, h('h1', {}, 'Saved progress can’t be read'), h('p', {}, 'This phone has a saved investigation from a different version. Nothing has been deleted.'), btn('Start fresh (erases the old save)', restartCase, 'btn danger')));
+    main.replaceChildren(h('div', { class: 'prep' }, h('h1', {}, 'Saved progress can’t be read'), h('p', {}, 'This save is damaged or from another edition. Nothing has been deleted.'), btn('Start fresh…', confirmRestart, 'btn danger')));
     return;
   }
   view = state.started ? 'play' : 'prep';
   render();
-  saveStatus.textContent = state.started ? 'Saved' : '';
+  saveStatus.textContent = store.status === 'unavailable' ? 'Not saving!' : state.started ? 'Saved' : '';
+  saveStatus.classList.toggle('warn', store.status === 'unavailable');
   try {
     await connectOffline();
     offline.supported = true;
     const s = await workerRequest('STATUS');
     offline.pkg = s.hasPackage ? s.id : null;
-    if (s.hasPackage) await doCheck(); else { offline.message = 'Download once, with a good connection, then the whole case works without signal.'; render({ keepScroll: true }); }
+    if (s.hasPackage) await doCheck(); else { offline.message = 'Download once, with a good connection, then the whole case works without signal.'; refreshSetup(); }
   } catch {
     offline.message = 'Offline download isn’t available in this browser. Open the game from the Home Screen app on the iPhone.';
-    render({ keepScroll: true });
+    refreshSetup();
   }
 }
 boot().catch(() => { main.replaceChildren(h('div', { class: 'prep' }, h('h1', {}, 'The case file didn’t load'), h('p', {}, 'Check your connection and reopen. Saved progress is untouched.'))); });

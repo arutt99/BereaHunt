@@ -113,6 +113,12 @@
       "required": true
     },
     {
+      "path": "content/edition-2.json",
+      "sha256": "bda3a1edc39b70a1a4dc22fdc57247d1dd74705cb1a3a155e07f57bb5c932e0f",
+      "byteLength": 47510,
+      "required": true
+    },
+    {
       "path": "content/preparation.json",
       "sha256": "a73aa25053479d1fc31357f3ceddbcabe921342cea6f069b36d637b8cb5624ad",
       "byteLength": 2170,
@@ -132,14 +138,14 @@
     },
     {
       "path": "scripts/app.js",
-      "sha256": "92c1a3ee7a240a16cc11f2c388a97ff30874e98a96403dfb220b3ee56bb1f1a6",
-      "byteLength": 32795,
+      "sha256": "2c59a96a21ad50d4ae88073552ac080d26d7f4c66e0c9a2940313307c4811571",
+      "byteLength": 34930,
       "required": true
     },
     {
       "path": "scripts/engine.js",
-      "sha256": "85b8f2368c508d31184645fecd670846e901196b1e72b7a9b35a3e9d80ea6d1c",
-      "byteLength": 4614,
+      "sha256": "86df73dba1ba5bb3181bd508a44f64260b3a019d341a32b1034f87612689bf5d",
+      "byteLength": 6484,
       "required": true
     },
     {
@@ -150,8 +156,8 @@
     },
     {
       "path": "scripts/persistence.js",
-      "sha256": "c1ddd7dbcf491e9997cf6a6efb2e622cae0d5204dce08276b3708bafd8792660",
-      "byteLength": 1380,
+      "sha256": "e0254668fad44a2bd045308f3a1e6909199f6aedc9571cdf8d76165cc1201120",
+      "byteLength": 1507,
       "required": true
     },
     {
