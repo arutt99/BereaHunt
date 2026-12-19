@@ -1,3 +1,5 @@
+> Historical record for an earlier edition. See the [third edition report](../testing/edition-3.md) and current README for the overhaul.
+
 # Phase 7 test plan
 
 **Final status:** phase 9 is Complete with a ready verdict. This repeatable

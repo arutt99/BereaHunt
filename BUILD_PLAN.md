@@ -540,3 +540,7 @@ research; no further disclosure approval or default-branch merge is requested.
 - **What changed (content 2.4.0):** Chapter 1 now has a short "Your case" card after the opening letter. It states the goal, explains that each chapter says where to go next, says the ending asks for one name, and says where to start. The opening letter is shorter and clearer, connects its two threads explicitly, and briefly says who Baldwin was, citing a fact the game already sources from a historical marker. The scene now opens the envelope before the letter appears, and the button reads "Open the case folder." The first puzzle lists the documents it needs first and groups the others under "Also in the folder." Answers, clues and later chapters are unchanged.
 - **Verification:** `npm run build`, `npm test` 6/6, `npm run playthrough` passed in light and dark (Chromium iPhone emulation); Chapter 1 screenshots inspected. No real-device test or player timing.
 - **Branch:** `claude/laughing-ride-6vrqs9`. Details: `docs/development-spoilers/v2/design.md`.
+
+### 2026-12-18 — Third edition candidate
+
+The user authorized one overhaul branch covering the interface, creative revision, reasoning, reliability, and verification. Branch feature/experience-overhaul-v3 starts at 48eb0bc. The unchanged baseline is also on archive/v2.4.0-baseline. GitHub branch access did not include tag creation. No merge or publication requested. See the [third edition report](docs/testing/edition-3.md) for the current software checks and limits. The numbered phase verdicts above are historical.

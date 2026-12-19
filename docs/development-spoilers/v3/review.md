@@ -1,0 +1,23 @@
+# Development spoilers — third edition
+
+For maintainers only. December 18, 2026. The current authoring source is case-source.json beside this file. The v2 source and the deployed v2.4 JSON are historical inputs. Keep edition-2.json unchanged to avoid shifting evidence, indices, or answers in an existing save. The service worker’s inventory protocol is separate from the app's save schema.
+
+## Evidence and fairness review
+
+- P1 uses the one-word losing name from the City History clipping. The longer name earns specific feedback. P2 has a unique arrangement across the 24 permutations. The two joined pits must follow the promenade immediately and precede the single flooded quarry by at least two slots. The decoded frame number now matters. The prints are candidate labels, never unconfirmed instructions to drive.
+- P3 ties a schematic side view to the public observation. The precise geology comes from the sketch and the Metroparks reference. No bridge count, plaque, river level, or viewpoint-specific silhouette is needed. Seepage, erosion, shelf, collapse yield FOLD. This is still solvable from the diagram when the view adds little. P4 has a grammatical alternative on different stock and only one perfect physical join. Both equivalent placements of the standalone location clause are accepted.
+- P5 uses the camera orientation in the caption and the essay credit, never the device heading. The north/east/south/west cells at 1, 8, 9, 5 read WIRE. The grid is invented. P6 compares the 1849 text with the record. The 1954 spire is conclusive. The twelve-word 1895 echo cannot independently prove the direction of copying. The pump’s end date does not establish its beginning. These distinctions are explicit in the choices.
+- P9 comes before P7 and P8. Reflect each upper sample horizontally. The tear alone fits 61 and 64. The wires alone fit 46 and 64. Only 64 fits both. The unreflected 16 is a deliberate near miss. The exact text ruler is equivalent to the drawing.
+- P7 clock corrections and conservative minimum journeys produce 19:47, 20:40 and 20:37. The phone record cannot locate its owner. The question concerns opportunity within the entire window. P8 uses the upper piece, not billing or opportunity alone. Stock 64 was billed to 14 and collected by 41, tied to Iris in the original paperwork. The question establishes the intended appointment. Evidence of guilt arrives afterward and is not required to answer.
+- Automated tests model these constraints separately from the authoring key. They do not constitute an independent human or AI blind playtest.
+
+## Real-world cross-check
+
+Reviewed on December 18, 2026. All five primary quotations in E04, E10, E14, E15 and E16 matched the linked pages after normalization of case, spacing and punctuation. The quotations are inherited from the previous edition. Reference access is always possible offline. No physical visit, condition or access guarantee is implied.
+
+- [City history](https://www.cityofberea.org/326/History) and [Fat Head’s](https://fatheads.com/middleburg-heights/) for the documentary lead and starting venue.
+- [Berea Falls](https://www.clevelandmetroparks.com/parks/visit/parks/rocky-river-reservation/berea-falls-scenic-overlook), [trailhead](https://www.clevelandmetroparks.com/parks/visit/parks/rocky-river-reservation/berea-falls-trailhead), [Wallace Lake](https://www.clevelandmetroparks.com/parks/visit/parks/mill-stream-run-reservation/wallace-lake). Use the designated overlook only. The Wallace Lake reference is a candidate, not a visit.
+- [16-18](https://remarkableohio.org/marker/16-18-berea-sandstone-quarries-the-big-quarry/), [20-18](https://remarkableohio.org/marker/20-18-the-berea-triangle/), [82-18](https://remarkableohio.org/marker/82-18-first-congregational-united-church-of-christ-of-berea/). The first uses the photographer’s caption, the second is provided as an extract, and the last requires reading the addition date from a public sidewalk or reference. The transposed plate number does not matter. Registry text is verified. Current legibility is provisional.
+- [City parking](https://www.cityofberea.org/573/Parking) and [downtown access](https://www.cityofberea.org/322/Working-Here). Map-based walking estimates and the route are carried forward from the v2 design record. The far end of the city lot can add nearly a fifth of a mile round trip. Use the reference to avoid an unsuitable walk. Recheck closures once the date is known.
+
+Allow 25–35 minutes for the opening, 20–30 for the second chapter, 30–40 for on-foot comparisons, 30–40 for closing work, about 23 driving, and 10–15 for transitions and the ending. This yields 138–183 minutes as a design budget. It is unmeasured.

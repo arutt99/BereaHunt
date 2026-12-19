@@ -1,3 +1,5 @@
+> Historical record for an earlier edition. See the [third edition report](../testing/edition-3.md) and current README for the overhaul.
+
 # Final experience readiness
 
 Spoiler-free, **2026-11-11**. **Phase 9 — Complete. Release verdict: READY.**

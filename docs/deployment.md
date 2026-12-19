@@ -1,3 +1,5 @@
+> Historical record for an earlier edition. See the [third edition report](testing/edition-3.md) and current README for the overhaul.
+
 # GitHub Pages deployment
 
 Spoiler-free, **2026-11-11**. The deployed release candidate is available at

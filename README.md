@@ -1,58 +1,32 @@
 # Berea Case File
 
-A static, one-phone mystery for two players. It starts with a drink at Fat Head's
-in Middleburg Heights and continues at a few nearby real places. **Everything
-outside this README, `docs/improvement-review.md`, and the preparation screen
-may contain spoilers.** If you're one of the players, don't browse the repo.
+A mystery for two people sharing one iPhone. Both players can go in blind.
 
-## Status (2026-11-12, v2 overhaul)
+**Players should stop at this README.** Source files, tests, GitHub diffs, and development notes contain spoilers. Use the preparation screen to get ready and leave the case sealed until you're together.
 
-- The case and puzzles were rebuilt so real places are the primary way to solve
-  the location clues. Every location clue still has a "Can't access this clue"
-  backup, and every puzzle has three hints and a full reveal.
-- New case-file visual design with light and dark modes. Fonts are bundled, so
-  it looks the same offline.
-- Tested in an emulated phone browser: the whole case played end to end in light
-  and dark, including the offline download and offline relaunch.
-- 2026-11-12 end-to-end audit (v2.2): real-world quotes rechecked against the
-  official sources. Several directions, a street name and a walking distance were
-  corrected. A few story/logic inconsistencies were fixed, and updating an
-  already-installed copy was tested.
-- **Not yet done:** testing on a real iPhone Home Screen install of v2, any
-  physical visit to the route, and timing with real players. The real-world
-  details come from official online sources; no one has walked the route.
+## Third edition
 
-If the iPhone already has the game installed, open the installed app with a
-connection, tap **Check again for updates**, wait for **Ready offline**, then
-close the app completely and reopen it. Progress from any earlier v2 version is
-kept. (Progress from the original v1 case isn't carried over.)
+The third edition combines a shorter opening, revised evidence and deductions, optional moments to compare theories, and hints that leave the actual solution behind a separate confirmation. Use **Compare** to read two documents together. Tap **Task** to fold the objective, **Answer** to jump back to the work area, and **File → Findings** for completed explanations. Drafts save automatically on the current device. Avoid playing in two windows at once.
 
-## Play
+This branch is a release candidate. The [published game](https://arutt99.github.io/BereaHunt/) follows the main branch. Check the edition printed in Setup after publication. The previous live edition does not show the new edition label.
 
-Open <https://arutt99.github.io/BereaHunt/> in Safari, Add to Home Screen, open
-the installed app, tap **Download for offline play**, and wait for **Ready
-offline**. Open the case only when you're together at the start.
+## Prepare once after publication
 
-## Develop
+1. Use Safari’s Share menu to add the game to the Home Screen. Use that icon for the download and for play.
+2. Choose **Download for offline play**, or **Check again for updates** if already installed. Wait for **Ready offline**. Close completely and reopen after updating.
+3. A fresh case should say **Edition 3.0.0**. An investigation already opened in edition 2 stays in its original edition. Only a confirmed restart will erase it and start the new version.
+4. Download ahead of the outing. Maps and optional external links may need a connection. The game, assistance, and backup references work locally. Clearing site data removes local progress.
 
-No runtime dependencies or build tooling beyond Python 3 and Node 20.
+Allow 2½–3 hours with travel. This is a planning estimate. One walk can exceed a quarter mile round trip depending on where you park. Use the backup whenever access or conditions are unsuitable. Check for temporary restrictions near the actual date.
 
-```sh
-npm run serve                      # http://localhost:8000
-npm run build                      # rebuild content + offline inventory after edits
-npm test                           # engine/content unit tests (spoilers in output on failure)
-node tests/playthrough.cjs [dir]   # full emulated playthrough (needs Playwright + Chromium)
-```
+## Development
 
-- `site/` is the deployable app. `scripts/app.js` holds the UI, `scripts/engine.js`
-  the rules, and `content/adventure.json` the built case. Answers are stored as
-  salted hashes.
-- The case is authored in `docs/development-spoilers/v2/case-source.json`
-  (spoilers), and `scripts/build_case.py` builds it into `site/content/adventure.json`.
-- `scripts/build_content_inventory.py` hashes every deployable file for the
-  verified offline package (`content/offline-resources.json`).
-- GitHub Pages publishes `site/` from `main` (`.github/workflows/pages.yml`).
-  After deploy, `verify-deployment.yml` plays the live site end to end.
+Node 20+, Python 3, and Playwright with Chromium for browser checks. No runtime server dependencies beyond static hosting. Test logs can contain spoilers.
 
-Client-side files can always be inspected; the app hides spoilers during normal
-play but can't keep a determined source-reader out.
+- `npm run serve` serves the deployable site locally.
+- `npm run build` compiles the current source in the v3 development directory and refreshes the complete offline inventory. Preserve the bundled edition 2 data for existing saves.
+- `npm test` checks content, reasoning constraints, progression and persistence.
+- `npm run playthrough` runs offline browser scenarios. Set CHROME_PATH to use an installed Chromium. Supplying a screenshot directory produces spoilers.
+- `npm run test:recovery` uses a temporary local profile. Set PREVIOUS_SITE to a local copy of the baseline site directory to include the real update path.
+
+See the current [readiness summary](docs/testing/edition-3.md) for coverage. Earlier numbered phase reports describe the releases on which those checks ran.

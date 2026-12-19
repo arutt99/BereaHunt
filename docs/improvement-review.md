@@ -1,3 +1,5 @@
+> Historical record for an earlier edition. See the [third edition report](testing/edition-3.md) and current README for the overhaul.
+
 # Improvement review (spoiler-free)
 
 > **Update 2026-11-12:** These recommendations were acted on in the v2 overhaul. See the README status section. Remaining: real-iPhone recheck, a physical walkthrough and real player timing.
