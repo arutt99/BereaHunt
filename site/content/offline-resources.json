@@ -138,8 +138,8 @@
     },
     {
       "path": "scripts/app.js",
-      "sha256": "2c59a96a21ad50d4ae88073552ac080d26d7f4c66e0c9a2940313307c4811571",
-      "byteLength": 34930,
+      "sha256": "63fc6419a50268f58d6f8ae77bef5733482cdb75f13aac9712299b71727581ed",
+      "byteLength": 38693,
       "required": true
     },
     {
@@ -168,8 +168,8 @@
     },
     {
       "path": "styles/app.css",
-      "sha256": "0c7aa47bf126cddf0d0da4aaf6f70fab13e659a17778b78b71770253ef3161df",
-      "byteLength": 23603,
+      "sha256": "8e578aec70d062c2629e8cdc1df4edf8298f12d2b23a150bd78da328ca572769",
+      "byteLength": 26280,
       "required": true
     }
   ]

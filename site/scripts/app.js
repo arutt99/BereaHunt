@@ -19,6 +19,7 @@ const btn = (label, onclick, cls = 'btn', attrs = {}) => h('button', { type: 'bu
 const svg = markup => { const t = document.createElement('template'); t.innerHTML = markup.trim(); return t.content.firstChild; };
 
 // ---------- app state ----------
+history.scrollRestoration = 'manual';
 const main = document.querySelector('#main');
 const tabs = document.querySelector('#tabs');
 const dialog = document.querySelector('#dialog');
@@ -61,12 +62,71 @@ function showDialog(title, body, buttons) {
   dialog.showModal();
 }
 
-function go(next, opts = {}) {
+// Keep a separate reading position for each screen. Never apply the old
+// answer form's pixel offset to a shorter result or to another puzzle.
+const bookmarks = new Map();
+let screen;
+function go(next) {
   if (store.blocked) return;
   view = next;
   render();
-  if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
-  if (!opts.noFocus) main.focus({ preventScroll: true });
+  main.focus({ preventScroll: true });
+}
+
+function jump(selector) {
+  const target = main.querySelector(selector);
+  if (!target) return;
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  const align = () => {
+    if (!target.isConnected) return;
+    const head = document.querySelector('.masthead').offsetHeight;
+    const dock = main.querySelector('.objective')?.offsetHeight || 0;
+    window.scrollBy(0, target.getBoundingClientRect().top - head - dock - 14);
+  };
+  align();
+  // Account for the keyboard retracting, or fonts finishing their first load.
+  requestAnimationFrame(align);
+}
+
+function objective(p, done, relevant) {
+  const text = h('p', { id: 'task' }, p.objective);
+  const toggle = btn('Task ▾', () => {
+    text.hidden = !text.hidden;
+    toggle.textContent = text.hidden ? 'Task ▸' : 'Task ▾';
+    toggle.setAttribute('aria-expanded', String(!text.hidden));
+  }, 'jump', { 'aria-expanded': 'true', 'aria-controls': 'task' });
+  const bar = h('div', { class: 'jump-row' }, toggle,
+    btn('Compare', () => compare(relevant), 'jump'),
+    btn(done ? 'Result' : 'Answer', () => jump(done ? '.solved' : '.work'), 'jump'),
+    !done && btn('Help', () => jump('.help-box'), 'jump'));
+  const box = h('section', { class: 'objective', 'aria-label': 'Objective' }, bar, text);
+  if (done) toggle.click();
+  return box;
+}
+
+function compare(preferred) {
+  const ids = [...new Set([...preferred, ...unlockedEvidence(model, state)])];
+  const pane = n => {
+    const select = h('select', { 'aria-label': 'Document ' + (n + 1) },
+      ids.map(id => h('option', { value: id }, model.evidence[id].title)));
+    select.selectedIndex = n % ids.length;
+    const body = h('div', { class: 'reader', tabindex: '0' });
+    const read = () => {
+      const doc = renderEvidence(select.value);
+      body.className = 'reader doc-' + model.evidence[select.value].kind;
+      body.replaceChildren(doc.querySelector('.doc-body'));
+      body.scrollTop = 0;
+    };
+    select.addEventListener('change', read);
+    read();
+    return h('section', { class: 'pane' }, select, body);
+  };
+  const box = document.querySelector('#dialog-body');
+  box.replaceChildren(h('div', { class: 'compare' },
+    h('div', { class: 'compare-head' }, h('h2', { id: 'dialog-title' }, 'Compare'),
+      btn('Done', () => dialog.close(), 'btn primary')), pane(0), pane(1)));
+  dialog.showModal();
 }
 
 // ---------- evidence rendering ----------
@@ -251,12 +311,12 @@ async function submit(pid) {
     if (result.empty) feedback[pid] = { kind: 'info', text: p.input.type === 'classify' ? 'Choose an answer for every line first.' : p.input.type === 'strips' || p.input.type === 'order' ? 'Place every piece first.' : 'Enter an answer first.' };
     else if (result.correct) { feedback[pid] = null; commit(actions.solve(state, pid, 'solved')); celebrate(); }
     else feedback[pid] = { kind: 'miss', text: result.near || 'Not quite. Nothing is lost, so try again or take a hint.' };
-    render({ keepFocus: true });
-    if (!result.correct) document.querySelector('.feedback')?.focus();
+    render();
+    jump(result.correct ? '.solved' : '.feedback');
   };
   if (p.input.type === 'final' && value) {
     const name = p.input.options.find(o => o.id === value)?.label;
-    showDialog('Submit your finding?', [h('p', {}, `You are naming ${name}. You can’t change it after this.`)], [['Not yet', null, 'btn ghost'], ['Submit finding', run, 'btn primary']]);
+    showDialog('Submit your finding?', [h('p', {}, `You are naming ${name}. If your finding doesn’t fit, you can try again.`)], [['Not yet', null, 'btn ghost'], ['Submit finding', run, 'btn primary']]);
   } else await run();
 }
 
@@ -308,7 +368,7 @@ function renderPuzzle(pos) {
     h('div', { class: 'progress', 'aria-label': `Puzzle ${n} of ${order.length}` }, order.map((id, i) => h('span', { class: `dot${state.done[id] ? ' done' : ''}${i === n - 1 ? ' now' : ''}` }))),
     h('p', { class: 'eyebrow' }, `Chapter ${chapter.number} · ${chapter.title}`),
     h('h1', {}, p.title),
-    h('div', { class: 'objective', role: 'note' }, h('span', { class: 'obj-label' }, 'Objective'), h('p', {}, p.objective)));
+    objective(p, done, relevant));
   if (p.onSite && !done) wrap.append(h('div', { class: 'onsite' }, h('span', { class: 'obj-label' }, 'On site'), h('p', {}, p.onSite)));
 
   const evDoc = (id, i) => renderEvidence(id, { inPuzzle: !done, open: i === 0 || (p.fallback || []).includes(id) && state.refs[pid] && !done });
@@ -327,18 +387,18 @@ function renderPuzzle(pos) {
 
     const help = h('section', { class: 'help-box', 'aria-label': 'Help' }, h('h2', { class: 'sect' }, 'Help'),
       h('p', { class: 'muted' }, 'Help is free and never timed.'));
-    p.hints.slice(0, hintsShown).forEach((t, i) => help.append(h('div', { class: 'hint' }, h('span', { class: 'hint-n' }, `Hint ${i + 1}`), h('p', {}, t))));
+    p.hints.slice(0, hintsShown).forEach((t, i) => help.append(h('div', { class: i === hintsShown - 1 ? 'hint hint-latest' : 'hint' }, h('span', { class: 'hint-n' }, `Hint ${i + 1}`), h('p', {}, t))));
     const row = h('div', { class: 'help-row' });
-    if (hintsShown < p.hints.length) row.append(btn(`Show hint ${hintsShown + 1} of ${p.hints.length}`, () => { commit(actions.hint(state, pid, p.hints.length)); render({ keepScroll: true }); }, 'btn ghost'));
-    if (p.fallback && !state.refs[pid]) row.append(btn('Can’t access this clue', () => { commit(actions.reference(state, pid)); render({ keepScroll: true }); document.querySelector(`#ev-${p.fallback[0]}`)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); }, 'btn ghost'));
-    row.append(btn('Reveal answer…', () => showDialog('Reveal the answer?', [h('p', {}, 'You’ll see the answer and the full reasoning, then carry on. The story continues exactly the same.')], [['Keep trying', null, 'btn ghost'], ['Reveal', () => { commit(actions.solve(state, pid, 'revealed')); render(); }, 'btn danger']]), 'btn ghost'));
+    if (hintsShown < p.hints.length) row.append(btn(`Show hint ${hintsShown + 1} of ${p.hints.length}`, () => { commit(actions.hint(state, pid, p.hints.length)); render(); jump('.hint-latest'); }, 'btn ghost'));
+    if (p.fallback && !state.refs[pid]) row.append(btn('Can’t access this clue', () => { commit(actions.reference(state, pid)); render(); for (const id of p.fallback) main.querySelector('#ev-' + id).open = true; jump('#ev-' + p.fallback[0]); }, 'btn ghost'));
+    row.append(btn('Reveal answer…', () => showDialog('Reveal the answer?', [h('p', {}, 'You’ll see the answer and the full reasoning, then carry on. The story continues exactly the same.')], [['Keep trying', null, 'btn ghost'], ['Reveal', () => { commit(actions.solve(state, pid, 'revealed')); render(); jump('.solved'); }, 'btn danger']]), 'btn ghost'));
     help.append(row);
     if (p.fallback && state.refs[pid]) help.append(h('p', { class: 'muted' }, 'The backup reference is in the evidence above. It gives you everything the place would have. You still solve it yourselves.'));
     wrap.append(help);
   } else {
     const granted = p.grants.filter(id => model.evidence[id]);
     wrap.append(h('section', { class: `solved ${done}` },
-      h('div', { class: 'stamp', 'aria-hidden': 'true' }, done === 'solved' ? 'Solved' : 'Revealed'),
+      h('div', { class: 'stamp', role: 'status' }, done === 'solved' ? 'Solved' : 'Revealed'),
       h('p', { class: 'answer' }, h('span', { class: 'label' }, 'Answer'), p.reveal.answer),
       h('details', { class: 'why', open: done === 'revealed' || null }, h('summary', {}, 'How it works'), h('p', {}, p.reveal.why)),
       p.story ? h('div', { class: 'scene beat' }, storyParas(p.story)) : null,
@@ -364,12 +424,22 @@ function renderEnding() {
 
 function renderFile() {
   const ids = unlockedEvidence(model, state);
-  const tabsRow = h('div', { class: 'seg file-tabs', role: 'tablist' }, [['evidence', 'Evidence'], ['people', 'People'], ['places', 'Places']].map(([id, label]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(fileTab === id), class: `seg-btn${fileTab === id ? ' on' : ''}`, onclick: () => { fileTab = id; render({ keepScroll: true }); } }, label)));
+  const tabsRow = h('div', { class: 'seg file-tabs', role: 'tablist' }, [['evidence', 'Evidence'], ['findings', 'Findings'], ['people', 'People'], ['places', 'Places']].map(([id, label]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(fileTab === id), class: `seg-btn${fileTab === id ? ' on' : ''}`, onclick: () => { fileTab = id; render(); } }, label)));
   let body;
   if (!state.started || !ids.length) body = h('p', { class: 'muted' }, 'The case file is sealed until you open the case.');
+  else if (fileTab === 'findings') {
+    const completed = puzzleOrder(model).filter(pid => state.done[pid]).reverse();
+    body = completed.length ? h('div', { class: 'findings' }, completed.map(pid => {
+      const p = model.puzzles[pid];
+      return h('details', { class: 'panel', id: 'finding-' + pid },
+        h('summary', {}, p.title), h('p', { class: 'eyebrow' }, state.done[pid]),
+        h('p', {}, h('strong', {}, p.reveal.answer)), h('p', {}, p.reveal.why),
+        p.story && h('div', { class: 'scene beat' }, storyParas(p.story)));
+    })) : h('p', { class: 'muted' }, 'Your completed deductions and their explanations will appear here.');
+  }
   else if (fileTab === 'people') body = h('div', { class: 'people' }, model.cast.map(c => h('div', { class: 'person' }, h('div', { class: 'avatar', 'aria-hidden': 'true' }, c.name.split(' ').filter(w => !w.endsWith('.')).map(w => w[0]).join('').slice(0, 2)), h('div', {}, h('h3', {}, c.name), h('p', {}, c.role)))), h('p', { class: 'muted' }, 'Everyone here is fictional.'));
   else if (fileTab === 'places') body = h('div', {}, visitedLocations(model, state).map(l => locationCard(l, 'Visited')), h('p', { class: 'muted' }, 'Places appear here once their chapter opens.'));
-  else body = h('div', { class: 'evidence' }, ids.slice().reverse().map(id => renderEvidence(id)));
+  else body = h('div', { class: 'evidence' }, btn('Compare documents', () => compare(ids.slice().reverse()), 'btn ghost big'), ids.slice().reverse().map(id => renderEvidence(id)));
   return h('div', { class: 'file' }, h('p', { class: 'eyebrow' }, 'Everything you’ve collected'), h('h1', {}, 'Case file'), tabsRow, body);
 }
 
@@ -391,7 +461,7 @@ function renderPrep() {
   return h('div', { class: 'prep' }, cover,
     h('dl', { class: 'facts' }, prep.facts.map(f => [h('dt', {}, f.label), h('dd', {}, f.value)])),
     h('div', { class: 'actions' }, started
-      ? btn('Return to the case', () => go(state.finished ? 'play' : 'play'), 'btn primary big')
+      ? btn('Return to the case', () => go('play'), 'btn primary big')
       : btn('Open the case', startCase, 'btn primary big'),
       !started ? h('p', { class: 'muted center' }, 'Only when you’re both at the start, drinks ordered.') : null),
     offlineBox,
@@ -431,9 +501,13 @@ function renderTabs() {
   for (const [id, label, icon] of items) tabs.append(h('button', { type: 'button', class: `tab${view === id ? ' on' : ''}`, 'aria-current': view === id ? 'page' : null, onclick: () => go(id) }, svg(`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${icon}</svg>`), h('span', {}, label)));
 }
 
-function render(opts = {}) {
+function render() {
   if (store.blocked) return;
-  const y = window.scrollY;
+  if (screen) bookmarks.set(screen, {
+    y: window.scrollY,
+    docs: new Map([...main.querySelectorAll('details[id]')].map(d => [d.id, d.open])),
+    folded: main.querySelector('#task')?.hidden
+  });
   renderTabs();
   let node;
   if (view === 'file') node = renderFile();
@@ -443,7 +517,16 @@ function render(opts = {}) {
     document.body.dataset.chapter = pos.chapter?.number || 'end';
   } else { view = 'prep'; node = renderPrep(); document.body.dataset.chapter = 'prep'; }
   main.replaceChildren(node);
-  if (opts.keepScroll || opts.keepFocus) window.scrollTo(0, y);
+  screen = view === 'play' ? [view, state.index, position(model, state).kind, !!node.querySelector('.solved')].join('/')
+    : view === 'file' ? 'file/' + fileTab : view;
+  const memory = bookmarks.get(screen);
+  for (const doc of main.querySelectorAll('details[id]')) {
+    if (memory?.docs.has(doc.id)) doc.open = memory.docs.get(doc.id);
+  }
+  const task = main.querySelector('#task');
+  if (task && memory && task.hidden !== memory.folded) main.querySelector('.jump').click();
+  window.scrollTo(0, memory?.y || 0);
+  if (!memory && node.querySelector('.solved')) jump('.solved');
 }
 
 // ---------- offline ----------
